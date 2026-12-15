@@ -1,4 +1,4 @@
-import { links } from './data.js';
+import { links } from './data.js?v=abcae7f7ca32';
 
 // Keep labels in document order so both the keyboard and the eye can follow the columns.
 const nodes = [
@@ -31,8 +31,8 @@ export function mountGraph(entries, detail) {
     const icon = document.createElement('img');
     icon.src = 'brands/' + entries.get(id).logo;
     icon.alt = '';
-    icon.width = 19;
-    icon.height = 19;
+    icon.width = 23;
+    icon.height = 23;
     const caption = document.createElement('span');
     caption.textContent = label;
     button.append(icon, caption);

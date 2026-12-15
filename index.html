@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#f5f4ed">
   <title>Switchyard — An atlas for building with AI</title>
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=71ee117e060a">
+  <script type="module" src="app.js?v=5d513800b635"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,10 +34,10 @@
           <div class="graph-foot"><span id="graph-status" aria-live="polite"></span><button id="graph-detail">View connections <span aria-hidden="true">↗</span></button></div>
         </div>
       </div>
-      <div class="atlas-stats"><div><b id="total-count"></b><span>catalogued entries</span></div><div><b id="link-count"></b><span>documented connections</span></div><a href="#evidence"><span>Source review</span><time datetime="2026-12-15">15 Dec 2026</time><span aria-hidden="true">↗</span></a></div>
+      <div class="model-strip"><a href="#models">Models ↗</a><div id="model-list"></div><a href="#evidence"><span>Source review</span><time datetime="2026-12-15">15 Dec 2026</time><span aria-hidden="true">↗</span></a></div>
     </section>
     <section class="section" id="directory" aria-labelledby="directory-title">
-      <div class="section-head"><div><h2 id="directory-title">Field directory</h2><p>Find an entry to read its source, trace links, or compare it.</p></div><span id="result-count" class="count" role="status"></span></div>
+      <div class="section-head"><div><h2 id="directory-title">Field directory</h2><p>Explore <span id="total-count"></span> entries and <span id="link-count"></span> documented connections.</p></div><span id="result-count" class="count" role="status"></span></div>
       <div class="controls"><div class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="Search entries" placeholder="Search models, tools, or publishers…"><kbd>/</kbd></div><label class="sort">Sort <select id="sort"><option value="curated">Featured</option><option value="name">Name A–Z</option><option value="publisher">Publisher</option><option value="links">Most connected</option></select></label></div>
       <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
       <div class="directory-grid">

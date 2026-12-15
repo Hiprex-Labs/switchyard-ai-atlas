@@ -1,5 +1,5 @@
-import { categories, checked, entries, links, routes } from './data.js';
-import { mountGraph } from './graph.js';
+import { categories, checked, entries, links, routes } from './data.js?v=abcae7f7ca32';
+import { mountGraph } from './graph.js?v=d5032f4de661';
 
 const $ = id => document.getElementById(id);
 const byId = new Map(entries.map(entry => [entry.id, entry]));
@@ -200,9 +200,22 @@ function showDetail(id) {
 }
 
 const regions = ['map','directory','compare','workbench','evidence'];
+function filterCategory(category) {
+  state.category = category;
+  for (const filter of $('filters').children) {
+    filter.setAttribute('aria-pressed',String(filter.dataset.category === category));
+  }
+  renderDirectory();
+}
+
 function navigate() {
   const requested = location.hash.slice(1);
-  const route = regions.includes(requested) ? requested : 'map';
+  const section = requested === 'models' ? 'directory' : requested;
+  const route = regions.includes(section) ? section : 'map';
+  if (requested === 'models') {
+    $('query').value = '';
+    filterCategory('model');
+  }
   for (const id of regions) $(id).hidden = route === 'map' ? !['map','directory'].includes(id) : id !== route;
   const headings = [$('directory-title'),...document.querySelectorAll('.guide-title')];
   for (const [index,element] of headings.entries()) {
@@ -220,7 +233,7 @@ function navigate() {
     if (anchor.hash === '#' + route) anchor.setAttribute('aria-current','page');
     else anchor.removeAttribute('aria-current');
   }
-  if (requested === route) window.scrollTo(0,0);
+  if (section === route) window.scrollTo(0,0);
 }
 function openSearch() {
   if (location.hash !== '#directory') location.hash = 'directory';
@@ -229,6 +242,16 @@ function openSearch() {
 }
 $('filters').innerHTML = Object.entries(categories).map(([id,label]) => '<button data-category="' + id + '" aria-pressed="' + (id === 'all') + '">' + esc(label) + '</button>').join('');
 $('route').innerHTML = Object.entries(routes).map(([id,route]) => '<option value="' + id + '">' + esc(route.name) + '</option>').join('');
+const modelFamilies = {
+  'gpt-mini':'GPT', 'gemini-flash':'Gemini', qwen:'Qwen', deepseek:'DeepSeek', llama:'Llama'
+};
+$('model-list').innerHTML = entries.filter(entry => entry.category === 'model').map(entry => {
+  const name = esc(entry.name);
+  const family = esc(modelFamilies[entry.id] || entry.name);
+  return '<button class="product-link" data-detail="' + entry.id + '" title="' + name + '">'
+    + logo(entry.id) + '<span class="model-name">' + name + '</span>'
+    + '<span class="family-name">' + family + '</span></button>';
+}).join('');
 $('total-count').textContent = entries.length;
 $('link-count').textContent = links.length;
 $('query').addEventListener('input',renderDirectory);
@@ -271,9 +294,10 @@ document.addEventListener('click',event => {
   if (!button) return;
   const {category,detail,compare,stackAdd,stackRemove} = button.dataset;
   if (category) {
-    state.category = category;
-    for (const filter of $('filters').children) filter.setAttribute('aria-pressed',String(filter === button));
-    renderDirectory();
+    if (location.hash === '#models' && category !== 'model') {
+      history.replaceState(null, '', '#directory');
+    }
+    filterCategory(category);
   }
   if (detail) {
     if (!dialog.open) returnFocus = button;

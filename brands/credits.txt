@@ -7,7 +7,7 @@ licenses below. Monochrome marks may appear in reverse on dark surfaces.
 Lobe Icons 1.107.0 by LobeHub
 https://www.npmjs.com/package/@lobehub/icons-static-svg/v/1.107.0
 https://github.com/lobehub/lobe-icons
-Codex, Claude Code, Gemini CLI, Cursor, GitHub Copilot, OpenAI, Gemini,
+Claude, Cursor, GitHub Copilot, OpenAI, Gemini,
 Qwen, DeepSeek, Meta, Ollama, MCP, GitHub, Anthropic, Hugging Face.
 Color versions used where available. MIT.
 
