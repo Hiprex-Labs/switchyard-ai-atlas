@@ -3,7 +3,9 @@ import { mountGraph } from './graph.js';
 
 const $ = id => document.getElementById(id);
 const byId = new Map(entries.map(entry => [entry.id, entry]));
-const symbols = {model:'◉',agent:'⌘',tool:'□',mcp:'▣',skill:'◈',integration:'◆'};
+function logo(id) {
+  return '<img class="product-logo" src="brands/' + byId.get(id).logo + '" width="28" height="28" alt="">';
+}
 const relations = id => links.filter(link => link.from === id || link.to === id);
 const neighbor = (link,id) => byId.get(link.from === id ? link.to : link.from);
 const titleSort = (a,b) => a.name.localeCompare(b.name);
@@ -11,7 +13,8 @@ const sorted = [...entries].sort(titleSort);
 const storeKey = 'switchyard-atlas-v1';
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const external = (url, label) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '<span aria-hidden="true"> ↗</span></a>';
-const entryButton = (id,label) => '<button data-detail="' + id + '">' + esc(label) + '</button>';
+const entryButton = id => '<button class="product-link" data-detail="' + id + '">'
+  + logo(id) + '<span>' + esc(byId.get(id).name) + '</span></button>';
 const queryIncludes = (query,data) => query.trim().toLowerCase().split(/\s+/).every(word => data.toLowerCase().includes(word));
 const state = {category:'all',compare:[],stack:[],detail:null};
 try {
@@ -39,7 +42,7 @@ function renderDirectory() {
   $('entries').innerHTML = results.length ? results.map(entry => {
     const chosen = state.compare.includes(entry.id);
     return '<div class="result"><button class="entry-name" data-detail="' + entry.id + '">'
-      + '<span class="type type-' + entry.category + '" aria-hidden="true">' + symbols[entry.category] + '</span><span><strong>' + esc(entry.name)
+      + logo(entry.id) + '<span><strong>' + esc(entry.name)
       + '</strong><small>' + esc(entry.publisher) + ' · ' + esc(entry.role) + '</small></span><em>' + esc(categories[entry.category])
       + '</em><span aria-hidden="true">↗</span></button><button class="add" data-compare="' + entry.id + '" aria-pressed="' + chosen
       + '" aria-label="Compare ' + esc(entry.name) + '">' + (chosen ? '✓' : '+') + '</button></div>';
@@ -48,11 +51,17 @@ function renderDirectory() {
 
 const options = excluded => sorted.filter(entry => !excluded.includes(entry.id)).map(entry =>
   '<option value="' + entry.id + '">' + esc(entry.name) + '</option>').join('');
+function updatePickerLogo(select) {
+  const preview = select.previousElementSibling;
+  preview.innerHTML = select.value ? logo(select.value) : '';
+}
+
 const picker = (id, excluded) => {
   const select = $(id);
   const old = select.value;
   select.innerHTML = options(excluded);
   if (byId.has(old) && !excluded.includes(old)) select.value = old;
+  updatePickerLogo(select);
 };
 
 function renderCompare() {
@@ -74,7 +83,7 @@ function renderCompare() {
   ];
   $('comparison').innerHTML = (selected.length === 1 ? '<p class="empty">Add one more entry for a side-by-side comparison.</p>' : '')
     + '<p class="table-hint">Scroll the table to see all columns.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Comparison table, scroll for more columns on small screens"><table><caption class="sr">Selected entries compared by role, surface, and evidence</caption><thead><tr><th scope="col">Attribute</th>'
-    + selected.map(entry => '<th scope="col">' + entryButton(entry.id,entry.name) + '<button class="remove" data-compare="' + entry.id + '" aria-label="Remove ' + esc(entry.name) + ' from comparison">Remove</button></th>').join('')
+    + selected.map(entry => '<th scope="col">' + entryButton(entry.id) + '<button class="remove" data-compare="' + entry.id + '" aria-label="Remove ' + esc(entry.name) + ' from comparison">Remove</button></th>').join('')
     + '</tr></thead><tbody>' + axes.map(([label,value]) => '<tr><th scope="row">' + esc(label) + '</th>'
       + selected.map(entry => '<td>' + value(entry) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
 }
@@ -106,7 +115,7 @@ function toggleCompare(id) {
 function renderRoute() {
   const route = routes[$('route').value];
   $('route-body').innerHTML = '<p>' + esc(route.note) + '</p><ol>' + route.steps.map(([id,text]) =>
-    '<li><strong>' + esc(text) + '</strong><br>' + entryButton(id,byId.get(id).name) + '</li>').join('') + '</ol>';
+    '<li><strong>' + esc(text) + '</strong><br>' + entryButton(id) + '</li>').join('') + '</ol>';
 }
 
 const stackLinks = () => links.filter(({from,to}) => state.stack.includes(from) && state.stack.includes(to));
@@ -117,7 +126,7 @@ function renderStack() {
   const direct = stackLinks();
   const undecorated = state.stack.filter(id => !direct.some(link => link.from === id || link.to === id));
   $('stack-body').innerHTML = state.stack.length ?
-    '<ol>' + state.stack.map(id => '<li>' + entryButton(id,byId.get(id).name) + '<button data-stack-remove="' + id
+    '<ol>' + state.stack.map(id => '<li>' + entryButton(id) + '<button data-stack-remove="' + id
       + '" aria-label="Remove ' + esc(byId.get(id).name) + ' from stack">Remove</button></li>').join('') + '</ol>'
     + '<div class="stack-state"><h3>Documented connections in this stack (' + direct.length + ')</h3>'
     + (direct.length ? '<ul>' + direct.map(link => '<li>' + esc(byId.get(link.from).name) + ' ↔ ' + esc(byId.get(link.to).name)
@@ -159,11 +168,11 @@ function downloadStack() {
 function renderLedger() {
   const input = $('evidence-query').value;
   const records = $('evidence-type').value === 'entry'
-    ? sorted.map(e => [e.name,e.publisher,e.source])
+    ? sorted.map(e => [e.name,e.publisher,e.source,e.id])
     : links.map(e => [byId.get(e.from).name + ' ↔ ' + byId.get(e.to).name,e.label,e.source]);
   const matching = records.filter(record => queryIncludes(input, record.join(' ')));
-  $('ledger').innerHTML = matching.length ? '<ul class="ledger">' + matching.map(([name,meta,url]) => '<li><strong>'
-    + esc(name) + '</strong><small>' + esc(meta) + '</small>' + external(url,'Primary source') + '</li>').join('') + '</ul>'
+  $('ledger').innerHTML = matching.length ? '<ul class="ledger">' + matching.map(([name,meta,url,id]) => '<li><strong>'
+    + (id ? logo(id) : '') + esc(name) + '</strong><small>' + esc(meta) + '</small>' + external(url,'Primary source') + '</li>').join('') + '</ul>'
     : '<p class="empty">No evidence matches your search.</p>';
 }
 
@@ -174,17 +183,16 @@ function showDetail(id) {
   state.detail = id;
   const adjacent = relations(id);
   const compareAction = state.compare.includes(id) ? 'Remove from comparison' : 'Add to comparison';
-  $('detail-body').innerHTML = '<span class="type type-' + entry.category + '" aria-hidden="true">' + symbols[entry.category] + '</span>'
-    + '<h2 id="detail-title">' + esc(entry.name) + '</h2><p>' + esc(entry.summary) + '</p><dl>'
+  $('detail-body').innerHTML = '<h2 id="detail-title">' + logo(id) + esc(entry.name) + '</h2><p>' + esc(entry.summary) + '</p><dl>'
     + '<dt>Publisher</dt><dd>' + esc(entry.publisher) + '</dd><dt>Surface</dt><dd>' + esc(entry.surface)
     + '</dd><dt>What to check</dt><dd>' + esc(entry.caveat) + '</dd></dl>'
-    + '<p>' + external(entry.source,'Open primary source') + ' · <time datetime="' + checked + '">Reviewed 15 Dec 2026</time></p>'
+    + '<p class="record-source">' + external(entry.source,'Open primary source') + ' <time datetime="' + checked + '">Reviewed 15 Dec 2026</time></p>'
     + '<div class="detail-actions"><button data-compare="' + id + '">' + compareAction + '</button>'
     + '<button data-stack-add="' + id + '"' + (state.stack.includes(id) ? ' disabled' : '') + '>'
     + (state.stack.includes(id) ? 'In your stack' : 'Add to stack') + '</button></div>'
     + '<h3 class="relation-title">Documented connections (' + adjacent.length + ')</h3>'
-    + (adjacent.length ? '<ul>' + adjacent.map(link => '<li>' + entryButton(neighbor(link,id).id,neighbor(link,id).name)
-      + ' · ' + external(link.source,link.label) + '</li>').join('') + '</ul>'
+    + (adjacent.length ? '<ul>' + adjacent.map(link => '<li>' + entryButton(neighbor(link,id).id)
+      + external(link.source,link.label) + '</li>').join('') + '</ul>'
       : '<p>No connections are documented for this entry in the atlas.</p>');
   if (!dialog.open) dialog.showModal();
   else $('close-detail').focus();
@@ -226,6 +234,9 @@ $('link-count').textContent = links.length;
 $('query').addEventListener('input',renderDirectory);
 $('sort').addEventListener('change',renderDirectory);
 $('quick-search').addEventListener('click',openSearch);
+for (const select of [$('compare-entry'),$('stack-entry')]) {
+  select.addEventListener('change', () => updatePickerLogo(select));
+}
 $('compare-add').addEventListener('click',() => toggleCompare($('compare-entry').value));
 $('clear-compare').addEventListener('click',() => {
   state.compare = [];

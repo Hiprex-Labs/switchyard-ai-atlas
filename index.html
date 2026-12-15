@@ -47,19 +47,20 @@
     </section>
     <section class="section" id="compare" aria-labelledby="compare-title" hidden>
       <div class="section-head"><div><h1 id="compare-title">Comparison bench</h1><p>Compare documented roles, surfaces, requirements, and sources.</p></div><button id="clear-compare">Clear selection</button></div>
-      <div class="compare-picker"><label for="compare-entry">Add an entry</label><select id="compare-entry"></select><button id="compare-add" class="primary">Add to comparison</button></div>
+      <div class="compare-picker"><label for="compare-entry">Add an entry</label><div class="product-picker"><span></span><select id="compare-entry"></select></div><button id="compare-add" class="primary">Add to comparison</button></div>
       <div id="comparison"></div>
     </section>
     <section class="section" id="workbench" aria-labelledby="workbench-title" hidden>
       <div class="section-head"><div><h1 id="workbench-title">Workbench</h1><p>Plan a workflow and check how its parts connect.</p></div></div>
       <div class="bench-grid">
         <section class="pane"><h2 class="pane-title">Workflow routes</h2><p>Pick a goal to get an ordered reading path. Routes are editorial suggestions.</p><label for="route">Your goal</label><select id="route"></select><div id="route-body"></div><button id="apply-route" class="primary">Add route to stack</button></section>
-        <section class="pane"><h2 class="pane-title">Stack planner</h2><p>Combine up to eight entries and export the plan as Markdown. Saved in this browser.</p><label for="stack-entry">Add an entry</label><div class="inline"><select id="stack-entry"></select><button id="stack-add">Add</button></div><div id="stack-body"></div><button id="export" class="primary">Download Markdown</button></section>
+        <section class="pane"><h2 class="pane-title">Stack planner</h2><p>Combine up to eight entries and export the plan as Markdown. Saved in this browser.</p><label for="stack-entry">Add an entry</label><div class="inline"><div class="product-picker"><span></span><select id="stack-entry"></select></div><button id="stack-add">Add</button></div><div id="stack-body"></div><button id="export" class="primary">Download Markdown</button></section>
       </div>
     </section>
     <section class="section" id="evidence" aria-labelledby="evidence-title" hidden>
       <div class="section-head"><div><h1 id="evidence-title">Source ledger</h1><p>Audit the primary sources behind the records and map. Reviewed 15 December 2026.</p></div></div>
       <div class="controls"><div class="search"><span aria-hidden="true">⌕</span><input type="search" id="evidence-query" aria-label="Search evidence" placeholder="Filter by name, publisher, or link"></div><label class="sort">Show <select id="evidence-type"><option value="entry">Entry sources</option><option value="link">Relationship sources</option></select></label></div>
+      <p class="brand-credits"><a href="brands/credits.txt">Logo sources and licenses</a></p>
       <div id="ledger"></div>
     </section>
   </main>

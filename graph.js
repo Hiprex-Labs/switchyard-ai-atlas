@@ -2,11 +2,11 @@ import { links } from './data.js';
 
 // Keep labels in document order so both the keyboard and the eye can follow the columns.
 const nodes = [
-  ['codex','Codex',18,17,'⌘'], ['claude-code','Claude Code',18,39,'⌘'],
-  ['gemini-cli','Gemini CLI',18,61,'⌘'], ['vscode','VS Code',18,83,'□'],
-  ['skill-format','Agent Skills',50,21,'◈'], ['mcp','MCP',50,58,'◆'],
-  ['context7','Context7',82,15,'▣'], ['github-mcp','GitHub MCP',82,38,'▣'],
-  ['playwright-mcp','Playwright MCP',82,61,'▣'], ['filesystem','Filesystem',82,84,'▣']
+  ['codex','Codex',16,17], ['claude-code','Claude Code',16,39],
+  ['gemini-cli','Gemini CLI',16,61], ['vscode','VS Code',16,83],
+  ['skill-format','Agent Skills',50,21], ['mcp','MCP',50,58],
+  ['context7','Context7',84,15], ['github-mcp','GitHub MCP',84,38],
+  ['playwright-mcp','Playwright MCP',84,61], ['filesystem','Filesystem',84,84]
 ];
 
 export function mountGraph(entries, detail) {
@@ -20,17 +20,22 @@ export function mountGraph(entries, detail) {
   let active = 'mcp';
   let all = false;
 
-  for (const [id,label,x,y,symbol] of nodes) {
+  for (const [id,label,x,y] of nodes) {
     const button = document.createElement('button');
     button.className = 'node';
+    button.dataset.id = id;
     button.style.left = x + '%';
     button.style.top = y + '%';
     const name = entries.get(id).name;
     if (name !== label) button.setAttribute('aria-label', label + ' — ' + name);
-    const icon = document.createElement('span');
-    icon.setAttribute('aria-hidden','true');
-    icon.textContent = symbol;
-    button.append(icon, label);
+    const icon = document.createElement('img');
+    icon.src = 'brands/' + entries.get(id).logo;
+    icon.alt = '';
+    icon.width = 19;
+    icon.height = 19;
+    const caption = document.createElement('span');
+    caption.textContent = label;
+    button.append(icon, caption);
     button.addEventListener('click', () => {
       active = id;
       draw();
@@ -52,8 +57,10 @@ export function mountGraph(entries, detail) {
     for (const {from,to} of edges) {
       const [x0,y0] = points.get(from);
       const [x1,y1] = points.get(to);
-      const a = [width*x0/100,height*y0/100];
-      const b = [width*x1/100,height*y1/100];
+      // Connect the facing edges so short tracks remain visible on narrow screens.
+      const direction = Math.sign(x1 - x0);
+      const a = [width*x0/100 + direction*buttons.get(from).offsetWidth/2, height*y0/100];
+      const b = [width*x1/100 - direction*buttons.get(to).offsetWidth/2, height*y1/100];
       const center = (a[0]+b[0])/2;
       const selected = from === active || to === active;
       ctx.strokeStyle = selected ? '#dff787' : all ? '#9aacf9' : '#596991';
@@ -74,6 +81,8 @@ export function mountGraph(entries, detail) {
     draw();
   });
   document.querySelector('#graph-detail').addEventListener('click', () => detail(active));
-  new ResizeObserver(draw).observe(panel);
+  const observer = new ResizeObserver(draw);
+  observer.observe(panel);
+  for (const button of buttons.values()) observer.observe(button);
   draw();
 }
