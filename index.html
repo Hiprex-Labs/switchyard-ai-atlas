@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A sourced field guide to the tools, models, and protocols behind AI development.">
+  <meta name="theme-color" content="#f5f4ed">
+  <title>Switchyard — An atlas for building with AI</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><div class="shell mast-inner">
+    <a class="brand" href="#map"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Switchyard<small>AI ecosystem atlas</small></a>
+    <nav aria-label="Main"><a href="#map">Map</a><a href="#directory">Directory</a><a href="#compare">Compare <span id="nav-count" hidden></span></a><a href="#workbench">Workbench</a></nav>
+    <button class="quick" id="quick-search" aria-label="Search the directory"><span aria-hidden="true">⌕</span><kbd>/</kbd></button>
+  </div></header>
+  <main id="main" class="shell" tabindex="-1">
+    <section id="map" aria-labelledby="map-title">
+      <div class="hero">
+        <div class="intro">
+          <div class="edition"><span></span> THE FIELD GUIDE TO AI DEVELOPMENT</div>
+          <h1 id="map-title">See how it all<br>connects<span>.</span></h1>
+          <p>Explore the models, coding agents, and protocols behind AI development. Follow a connection or look up a tool to see where it fits.</p>
+          <div class="hero-actions"><a class="primary" href="#directory">Explore directory <b aria-hidden="true">↗</b></a><a class="plain" href="#workbench">Build a stack <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="signal" aria-labelledby="signal-title">
+          <div class="graph-header"><div><span class="signal-label"><i></i> ECOSYSTEM MAP</span><h2 id="signal-title">The interoperability layer</h2></div><button id="graph-toggle" aria-pressed="false" title="Emphasize every link on the map">All links</button></div>
+          <div id="graph"><canvas id="tracks" aria-hidden="true"></canvas><div id="nodes"></div></div>
+          <div class="graph-foot"><span id="graph-status" aria-live="polite"></span><button id="graph-detail">View connections <span aria-hidden="true">↗</span></button></div>
+        </div>
+      </div>
+      <div class="atlas-stats"><div><b id="total-count"></b><span>catalogued entries</span></div><div><b id="link-count"></b><span>documented connections</span></div><a href="#evidence"><span>Source review</span><time datetime="2026-12-15">15 Dec 2026</time><span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="section" id="directory" aria-labelledby="directory-title">
+      <div class="section-head"><div><h2 id="directory-title">Field directory</h2><p>Find an entry to read its source, trace links, or compare it.</p></div><span id="result-count" class="count" role="status"></span></div>
+      <div class="controls"><div class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="Search entries" placeholder="Search models, tools, or publishers…"><kbd>/</kbd></div><label class="sort">Sort <select id="sort"><option value="curated">Featured</option><option value="name">Name A–Z</option><option value="publisher">Publisher</option><option value="links">Most connected</option></select></label></div>
+      <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+      <div class="directory-grid">
+        <div id="entries"></div>
+        <aside class="guide"><span class="aside-no">FIELD NOTES</span><h3 class="guide-title">Follow the evidence</h3><p>Each record links to primary documentation. A map link identifies a documented relationship and makes no claim about compatibility for every version or setup.</p><a href="#evidence">Open source ledger <span aria-hidden="true">↗</span></a><div class="guide-divider"></div><h3 class="guide-title">Keep a shortlist</h3><p>Choose the <b>+</b> beside an entry to compare up to three in one view.</p><a href="#compare">Open comparison <span aria-hidden="true">↗</span></a></aside>
+      </div>
+    </section>
+    <section class="section" id="compare" aria-labelledby="compare-title" hidden>
+      <div class="section-head"><div><h1 id="compare-title">Comparison bench</h1><p>Compare documented roles, surfaces, requirements, and sources.</p></div><button id="clear-compare">Clear selection</button></div>
+      <div class="compare-picker"><label for="compare-entry">Add an entry</label><select id="compare-entry"></select><button id="compare-add" class="primary">Add to comparison</button></div>
+      <div id="comparison"></div>
+    </section>
+    <section class="section" id="workbench" aria-labelledby="workbench-title" hidden>
+      <div class="section-head"><div><h1 id="workbench-title">Workbench</h1><p>Plan a workflow and check how its parts connect.</p></div></div>
+      <div class="bench-grid">
+        <section class="pane"><h2 class="pane-title">Workflow routes</h2><p>Pick a goal to get an ordered reading path. Routes are editorial suggestions.</p><label for="route">Your goal</label><select id="route"></select><div id="route-body"></div><button id="apply-route" class="primary">Add route to stack</button></section>
+        <section class="pane"><h2 class="pane-title">Stack planner</h2><p>Combine up to eight entries and export the plan as Markdown. Saved in this browser.</p><label for="stack-entry">Add an entry</label><div class="inline"><select id="stack-entry"></select><button id="stack-add">Add</button></div><div id="stack-body"></div><button id="export" class="primary">Download Markdown</button></section>
+      </div>
+    </section>
+    <section class="section" id="evidence" aria-labelledby="evidence-title" hidden>
+      <div class="section-head"><div><h1 id="evidence-title">Source ledger</h1><p>Audit the primary sources behind the records and map. Reviewed 15 December 2026.</p></div></div>
+      <div class="controls"><div class="search"><span aria-hidden="true">⌕</span><input type="search" id="evidence-query" aria-label="Search evidence" placeholder="Filter by name, publisher, or link"></div><label class="sort">Show <select id="evidence-type"><option value="entry">Entry sources</option><option value="link">Relationship sources</option></select></label></div>
+      <div id="ledger"></div>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><a class="brand" href="#map">Switchyard</a><span>Independent reference atlas</span><a href="#evidence">Sources and methodology ↗</a></div></footer>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-body"><button id="close-detail" aria-label="Close details">×</button><div id="detail-body"></div></div></dialog>
+  <p id="announcement" class="sr" role="status"></p>
+  <noscript><p class="shell">Enable JavaScript to search and explore the directory.</p></noscript>
+</body></html>
