@@ -53,25 +53,20 @@ export function mountStrip() {
   const list = document.querySelector('#model-list');
   const track = list.parentElement;
   const viewport = track.parentElement;
-  const control = document.querySelector('#motion-control');
   const dialog = document.querySelector('#detail');
-  const key = 'switchyard-models-paused';
-  let paused = false, visible = false, hovering = false, cycle, width = 0;
-  try { paused = localStorage.getItem(key) === 'yes'; } catch {}
+  let visible = false, hovering = false, cycle, width = 0;
+  const keyboardFocus = () => list.querySelector('.product-link:focus-visible');
   if (!track.animate) return;
   document.documentElement.classList.add('can-flow');
 
   function sync() {
-    control.setAttribute('aria-label', paused ? 'Play model strip' : 'Pause model strip');
-    control.title = control.getAttribute('aria-label');
-    control.classList.toggle('paused',paused);
     if (!cycle) return;
-    if (paused || !visible || document.hidden || dialog.open || hovering || viewport.matches(':focus-within')) {
+    if (hovering || keyboardFocus() || !visible || document.hidden || dialog.open) {
       cycle.pause();
     } else cycle.play();
   }
   function reveal() {
-    if (!cycle || !list.contains(document.activeElement)) return;
+    if (!cycle || !keyboardFocus()) return;
     const item = document.activeElement.getBoundingClientRect();
     const frame = viewport.getBoundingClientRect();
     if (item.left < frame.left + 5 || item.right > frame.right - 5) {
@@ -111,13 +106,16 @@ export function mountStrip() {
     sync();
     reveal();
   }
-  control.addEventListener('click', () => {
-    paused = !paused;
-    try { localStorage.setItem(key, paused ? 'yes' : 'no'); } catch {}
+  // Delegate to the visible logo and label, including those in repeated groups.
+  function setHover(event, target) {
+    if (event.pointerType !== 'mouse') return;
+    const overLink = !!target?.matches?.('.model-group .product-link > :is(img,span)');
+    if (hovering === overLink) return;
+    hovering = overLink;
     sync();
-  });
-  viewport.addEventListener('pointerenter', e => { hovering = e.pointerType !== 'touch'; sync(); });
-  viewport.addEventListener('pointerleave', () => { hovering = false; sync(); });
+  }
+  viewport.addEventListener('pointerover', event => setHover(event, event.target));
+  viewport.addEventListener('pointerout', event => setHover(event, event.relatedTarget));
   viewport.addEventListener('focusin', () => { sync(); reveal(); });
   viewport.addEventListener('focusout', () => queueMicrotask(sync));
   // Replicas forward the same detail action, but never participate in keyboard order.

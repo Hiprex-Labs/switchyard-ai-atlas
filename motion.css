@@ -22,17 +22,6 @@
 }
 .model-strip > a:last-child {margin-left:auto;color:var(--muted);font-size:12px}
 .model-strip a:hover,.model-group button:hover span {text-decoration:underline;text-underline-offset:4px}
-#motion-control {
-  display:none;
-  color:var(--blue-dark);
-  background:none;
-  padding:0;
-  width:44px;
-  flex:none;
-  place-items:center;
-}
-#motion-control:hover {background:#e4e9fb;border-color:#8795e2}
-#motion-control.paused .pause, #motion-control:not(.paused) .play {display:none}
 .model-window {flex:1;min-width:0;min-height:56px}
 .model-group {
   display:flex;
@@ -66,13 +55,12 @@
   .model-strip > a:last-child span:first-child {display:none}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .can-flow #motion-control {display:grid}
   .can-flow .model-window {
     overflow:clip;
     padding:6px 0;
     mask-image:linear-gradient(to right,transparent,black 16px,black calc(100% - 16px),transparent);
   }
-  .can-flow .model-window:focus-within {mask-image:none}
+  .can-flow .model-window:has(:focus-visible) {mask-image:none}
   .can-flow .model-track {display:flex;width:max-content}
   .can-flow .model-group {
     --spacing:clamp(32px,3.8vw,60px);
@@ -83,11 +71,6 @@
     padding-right:var(--spacing);
   }
   .can-flow .model-track {padding-left:8px}
-  @media (max-width:800px) {
-    .can-flow .model-strip {grid-template-columns:auto minmax(0,1fr)}
-    .can-flow .model-window {grid-column:2}
-    .can-flow #motion-control {grid-column:1;grid-row:2}
-  }
 }
 #tracks path {stroke:#637298;stroke-width:1}
 #tracks.all path {stroke:#a7b6f9}

@@ -1,7 +1,7 @@
 import { categories, checked, entries, links, routes } from './data.js?v=abcae7f7ca32';
-import { mountGraph } from './graph.js?v=9a6bb69fbb9c';
+import { mountGraph } from './graph.js?v=5a9c0c596667';
 
-import { cue, arrive, acknowledge, positions, settle, mountStrip } from './motion.js?v=5f2a5aea217e';
+import { cue, arrive, acknowledge, positions, settle, mountStrip } from './motion.js?v=87e746d0575d';
 
 const $ = id => document.getElementById(id);
 const byId = new Map(entries.map(entry => [entry.id, entry]));
@@ -364,7 +364,7 @@ document.addEventListener('click',event => {
   }
   if (detail) {
     if (!dialog.open) {
-      returnFocus = button.closest('[aria-hidden]') ? $('motion-control') : button;
+      returnFocus = button.closest('[aria-hidden]') ? document.querySelector('.model-strip > a') : button;
     }
     showDetail(detail);
   }
