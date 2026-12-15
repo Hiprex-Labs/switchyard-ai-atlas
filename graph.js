@@ -1,3 +1,4 @@
+import { cue, arrive, reduced } from './motion.js?v=5f2a5aea217e';
 import { links } from './data.js?v=abcae7f7ca32';
 
 // Keep labels in document order so both the keyboard and the eye can follow the columns.
@@ -12,7 +13,7 @@ const nodes = [
 export function mountGraph(entries, detail) {
   const panel = document.querySelector('#graph');
   const layer = document.querySelector('#nodes');
-  const canvas = document.querySelector('#tracks');
+  const tracks = document.querySelector('#tracks');
   const toggle = document.querySelector('#graph-toggle');
   const status = document.querySelector('#graph-status');
   const points = new Map(nodes.map(node => [node[0],node.slice(2,4)]));
@@ -36,53 +37,91 @@ export function mountGraph(entries, detail) {
     const caption = document.createElement('span');
     caption.textContent = label;
     button.append(icon, caption);
-    button.addEventListener('click', () => {
-      active = id;
-      draw();
-    });
+    button.addEventListener('click', () => select(id));
+    button.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') preview(id); });
+    button.addEventListener('pointerleave', () => preview());
+    button.addEventListener('focus', () => { if (button.matches(':focus-visible')) preview(id); });
+    button.addEventListener('blur', () => preview());
     buttons.set(id,button);
     layer.append(button);
   }
 
-  function draw() {
+  const edges = links.filter(({from,to}) => points.has(from) && points.has(to)).map(({from,to}) => {
+    const rail = document.createElementNS(tracks.namespaceURI,'path');
+    const pulse = rail.cloneNode();
+    pulse.classList.add('pulse');
+    pulse.setAttribute('pathLength','1');
+    tracks.append(rail);
+    return {from,to,rail,pulse,touches:id => from === id || to === id};
+  });
+  tracks.append(...edges.map(e => e.pulse));
+
+  function layout() {
     const {width,height} = panel.getBoundingClientRect();
     if (!width || !height) return;
-    const dpr = devicePixelRatio || 1;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    const ctx = canvas.getContext('2d');
-    ctx.scale(dpr,dpr);
-    const edges = links.filter(({from,to}) => points.has(from) && points.has(to));
-    edges.sort((a,b) => Number(a.from === active || a.to === active) - Number(b.from === active || b.to === active));
-    for (const {from,to} of edges) {
+    const halves = new Map([...buttons].map(([id,b]) => [id,b.offsetWidth / 2]));
+    for (const {from,to,rail,pulse} of edges) {
       const [x0,y0] = points.get(from);
       const [x1,y1] = points.get(to);
-      // Connect the facing edges so short tracks remain visible on narrow screens.
       const direction = Math.sign(x1 - x0);
-      const a = [width*x0/100 + direction*buttons.get(from).offsetWidth/2, height*y0/100];
-      const b = [width*x1/100 - direction*buttons.get(to).offsetWidth/2, height*y1/100];
-      const center = (a[0]+b[0])/2;
-      const selected = from === active || to === active;
-      ctx.strokeStyle = selected ? '#dff787' : all ? '#9aacf9' : '#596991';
-      ctx.lineWidth = selected ? 1.65 : 1;
-      ctx.beginPath();
-      ctx.moveTo(...a);
-      ctx.bezierCurveTo(center,a[1],center,b[1],...b);
-      ctx.stroke();
+      const a = width*x0/100 + direction*halves.get(from);
+      const b = width*x1/100 - direction*halves.get(to);
+      const y = height*y0/100, end = height*y1/100;
+      const center = (a+b)/2;
+      const path = ['M',a,y,'C',center,y,center,end,b,end].join(' ');
+      rail.setAttribute('d',path);
+      pulse.setAttribute('d',path);
     }
-    for (const [id,button] of buttons) button.setAttribute('aria-pressed',String(id === active));
-    const count = links.filter(({from,to}) => from === active || to === active).length;
-    const visible = edges.filter(({from,to}) => from === active || to === active).length;
-    status.textContent = entries.get(active).name + ' · ' + visible + ' of ' + count + ' links shown';
+  }
+
+  function trace(id) {
+    if (reduced.matches) return;
+    let n = 0;
+    for (const edge of edges) {
+      edge.animation?.cancel();
+      if (!edge.touches(id)) continue;
+      const forward = edge.from === id;
+      edge.animation = cue(edge.pulse, [
+        {strokeDashoffset:forward ? '0' : '-.94',opacity:0},
+        {opacity:1,offset:.12},
+        {opacity:1,offset:.85},
+        {strokeDashoffset:forward ? '-.94' : '0',opacity:0}
+      ], 760, n++ * 24);
+      if (edge.animation) edge.animation.effect.updateTiming({easing:'cubic-bezier(.36,.1,.38,.98)'});
+    }
+  }
+  function preview(id) {
+    for (const edge of edges) edge.rail.classList.toggle('preview',edge.touches(id));
+    if (id) trace(id);
+  }
+  function select(id, animate = true) {
+    active = id;
+    for (const edge of edges) edge.rail.classList.toggle('selected',edge.touches(id));
+    for (const [key,button] of buttons) {
+      button.setAttribute('aria-pressed',String(key === id));
+      button.classList.toggle('adjacent',key !== id && edges.some(e => e.touches(id) && e.touches(key)));
+    }
+    const count = links.filter(({from,to}) => from === id || to === id).length;
+    const visible = edges.filter(e => e.touches(id)).length;
+    status.textContent = entries.get(id).name + ' · ' + visible + ' of ' + count + ' links shown';
+    if (animate) {
+      trace(id);
+      arrive(status,3);
+    }
   }
   toggle.addEventListener('click', () => {
     all = !all;
     toggle.setAttribute('aria-pressed',String(all));
-    draw();
+    tracks.classList.toggle('all',all);
+    trace(active);
   });
-  document.querySelector('#graph-detail').addEventListener('click', () => detail(active));
-  const observer = new ResizeObserver(draw);
+  const inspect = document.querySelector('#graph-detail');
+  inspect.addEventListener('pointerenter', () => trace(active));
+  inspect.addEventListener('focus', () => trace(active));
+  inspect.addEventListener('click', () => detail(active));
+  const observer = new ResizeObserver(layout);
   observer.observe(panel);
   for (const button of buttons.values()) observer.observe(button);
-  draw();
+  select(active,false);
+  layout();
 }

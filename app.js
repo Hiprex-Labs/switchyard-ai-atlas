@@ -1,5 +1,7 @@
 import { categories, checked, entries, links, routes } from './data.js?v=abcae7f7ca32';
-import { mountGraph } from './graph.js?v=d5032f4de661';
+import { mountGraph } from './graph.js?v=9a6bb69fbb9c';
+
+import { cue, arrive, acknowledge, positions, settle, mountStrip } from './motion.js?v=5f2a5aea217e';
 
 const $ = id => document.getElementById(id);
 const byId = new Map(entries.map(entry => [entry.id, entry]));
@@ -31,6 +33,7 @@ function persist() {
 function announce(message) { $('announcement').textContent = message; }
 
 function renderDirectory() {
+  const before = $('entries').childElementCount && positions($('entries'));
   const input = $('query').value;
   const sort = $('sort').value;
   const results = entries.filter(entry => (state.category === 'all' || state.category === entry.category)
@@ -47,6 +50,8 @@ function renderDirectory() {
       + '</em><span aria-hidden="true">↗</span></button><button class="add" data-compare="' + entry.id + '" aria-pressed="' + chosen
       + '" aria-label="Compare ' + esc(entry.name) + '">' + (chosen ? '✓' : '+') + '</button></div>';
   }).join('') : '<p class="empty">No entries match. Try a broader search or choose another category.</p>';
+  settle($('entries'), before);
+  if (before) arrive($('result-count'),3);
 }
 
 const options = excluded => sorted.filter(entry => !excluded.includes(entry.id)).map(entry =>
@@ -100,26 +105,50 @@ function toggleCompare(id) {
   } else {
     announce('Comparison is full. Remove one of the three selected entries first.');
     const focused = document.activeElement;
-    if (focused && focused.matches('[data-compare]')) {
-      const prior = focused.textContent;
+    if (focused?.matches('[data-compare]')) {
+      focused.dataset.full = '';
       focused.textContent = 'Full';
-      setTimeout(() => { if (focused.isConnected) focused.textContent = prior; },1200);
+      clearTimeout(focused.resetLabel);
+      focused.resetLabel = setTimeout(() => {
+        if (!focused.hasAttribute('data-full')) return;
+        delete focused.dataset.full;
+        focused.textContent = focused.matches('.add') ? '+' : 'Add to comparison';
+      },1200);
     }
     return;
   }
   persist();
-  renderDirectory();
-  renderCompare();
+  updateSelection();
+  return true;
 }
 
-function renderRoute() {
+function updateSelection() {
+  for (const button of $('entries').querySelectorAll('[data-compare]')) {
+    const chosen = state.compare.includes(button.dataset.compare);
+    if (button.getAttribute('aria-pressed') === String(chosen)) continue;
+    delete button.dataset.full;
+    button.setAttribute('aria-pressed',String(chosen));
+    button.textContent = chosen ? '✓' : '+';
+    cue(button,[{transform:'scale(.91)'},{transform:'none'}],170);
+  }
+  const scroll = $('comparison').querySelector('.table-scroll')?.scrollLeft || 0;
+  renderCompare();
+  const table = $('comparison').querySelector('.table-scroll');
+  if (table) table.scrollLeft = scroll;
+  arrive($('nav-count'),4);
+  if (!$('compare').hidden) arrive($('comparison'),5);
+}
+
+function renderRoute(event) {
   const route = routes[$('route').value];
   $('route-body').innerHTML = '<p>' + esc(route.note) + '</p><ol>' + route.steps.map(([id,text]) =>
     '<li><strong>' + esc(text) + '</strong><br>' + entryButton(id) + '</li>').join('') + '</ol>';
+  if (event) arrive($('route-body'));
+
 }
 
 const stackLinks = () => links.filter(({from,to}) => state.stack.includes(from) && state.stack.includes(to));
-function renderStack() {
+function renderStack(previous) {
   picker('stack-entry', state.stack);
   $('stack-add').disabled = state.stack.length >= 8;
   $('export').disabled = !state.stack.length;
@@ -133,6 +162,14 @@ function renderStack() {
       + ' · ' + external(link.source,link.label) + '</li>').join('') + '</ul>' : '')
     + (undecorated.length ? '<p>Verify connections for ' + esc(undecorated.map(id => byId.get(id).name).join(', ')) + '. Coverage in this atlas is limited.</p>' : '') + '</div>'
     : '<p class="empty">Add entries or import a workflow route to start.</p>';
+  if (!previous || $('workbench').hidden) return;
+  let delay = 0;
+  for (const row of $('stack-body').querySelectorAll('ol li')) {
+    if (previous.includes(row.querySelector('[data-detail]').dataset.detail)) continue;
+    arrive(row,6,delay);
+    delay += 34;
+  }
+  acknowledge($('stack-body').querySelector('.stack-state,.empty'));
 }
 
 function addStack(ids) {
@@ -141,9 +178,10 @@ function addStack(ids) {
     announce('The stack holds eight entries. Remove an entry to make room.');
     return;
   }
+  const previous = state.stack;
   state.stack = wanted;
   persist();
-  renderStack();
+  renderStack(previous);
   announce('Stack updated. ' + wanted.length + ' entries.');
 }
 
@@ -165,7 +203,7 @@ function downloadStack() {
   announce('Markdown stack downloaded.');
 }
 
-function renderLedger() {
+function renderLedger(event) {
   const input = $('evidence-query').value;
   const records = $('evidence-type').value === 'entry'
     ? sorted.map(e => [e.name,e.publisher,e.source,e.id])
@@ -174,6 +212,7 @@ function renderLedger() {
   $('ledger').innerHTML = matching.length ? '<ul class="ledger">' + matching.map(([name,meta,url,id]) => '<li><strong>'
     + (id ? logo(id) : '') + esc(name) + '</strong><small>' + esc(meta) + '</small>' + external(url,'Primary source') + '</li>').join('') + '</ul>'
     : '<p class="empty">No evidence matches your search.</p>';
+  if (event) arrive($('ledger'),3);
 }
 
 const dialog = $('detail');
@@ -187,7 +226,7 @@ function showDetail(id) {
     + '<dt>Publisher</dt><dd>' + esc(entry.publisher) + '</dd><dt>Surface</dt><dd>' + esc(entry.surface)
     + '</dd><dt>What to check</dt><dd>' + esc(entry.caveat) + '</dd></dl>'
     + '<p class="record-source">' + external(entry.source,'Open primary source') + ' <time datetime="' + checked + '">Reviewed 15 Dec 2026</time></p>'
-    + '<div class="detail-actions"><button data-compare="' + id + '">' + compareAction + '</button>'
+    + '<div class="detail-actions"><button aria-pressed="' + state.compare.includes(id) + '" data-compare="' + id + '">' + compareAction + '</button>'
     + '<button data-stack-add="' + id + '"' + (state.stack.includes(id) ? ' disabled' : '') + '>'
     + (state.stack.includes(id) ? 'In your stack' : 'Add to stack') + '</button></div>'
     + '<h3 class="relation-title">Documented connections (' + adjacent.length + ')</h3>'
@@ -195,7 +234,10 @@ function showDetail(id) {
       + external(link.source,link.label) + '</li>').join('') + '</ul>'
       : '<p>No connections are documented for this entry in the atlas.</p>');
   if (!dialog.open) dialog.showModal();
-  else $('close-detail').focus();
+  else {
+    $('close-detail').focus();
+    arrive($('detail-body'),5);
+  }
   dialog.scrollTop = 0;
 }
 
@@ -208,6 +250,7 @@ function filterCategory(category) {
   renderDirectory();
 }
 
+let lastRoute;
 function navigate() {
   const requested = location.hash.slice(1);
   const section = requested === 'models' ? 'directory' : requested;
@@ -234,6 +277,11 @@ function navigate() {
     else anchor.removeAttribute('aria-current');
   }
   if (section === route) window.scrollTo(0,0);
+  if (route !== lastRoute) {
+    const heading = $(route).querySelector('.section-head,.intro');
+    arrive(heading, lastRoute ? 6 : 9);
+    lastRoute = route;
+  }
 }
 function openSearch() {
   if (location.hash !== '#directory') location.hash = 'directory';
@@ -242,34 +290,49 @@ function openSearch() {
 }
 $('filters').innerHTML = Object.entries(categories).map(([id,label]) => '<button data-category="' + id + '" aria-pressed="' + (id === 'all') + '">' + esc(label) + '</button>').join('');
 $('route').innerHTML = Object.entries(routes).map(([id,route]) => '<option value="' + id + '">' + esc(route.name) + '</option>').join('');
-const modelFamilies = {
-  'gpt-mini':'GPT', 'gemini-flash':'Gemini', qwen:'Qwen', deepseek:'DeepSeek', llama:'Llama'
-};
 $('model-list').innerHTML = entries.filter(entry => entry.category === 'model').map(entry => {
   const name = esc(entry.name);
-  const family = esc(modelFamilies[entry.id] || entry.name);
   return '<button class="product-link" data-detail="' + entry.id + '" title="' + name + '">'
-    + logo(entry.id) + '<span class="model-name">' + name + '</span>'
-    + '<span class="family-name">' + family + '</span></button>';
+    + logo(entry.id) + '<span>' + name + '</span></button>';
 }).join('');
+mountStrip();
 $('total-count').textContent = entries.length;
 $('link-count').textContent = links.length;
 $('query').addEventListener('input',renderDirectory);
 $('sort').addEventListener('change',renderDirectory);
 $('quick-search').addEventListener('click',openSearch);
 for (const select of [$('compare-entry'),$('stack-entry')]) {
-  select.addEventListener('change', () => updatePickerLogo(select));
+  select.addEventListener('change', () => {
+    updatePickerLogo(select);
+    arrive(select.previousElementSibling.firstElementChild,3);
+  });
 }
 $('compare-add').addEventListener('click',() => toggleCompare($('compare-entry').value));
 $('clear-compare').addEventListener('click',() => {
   state.compare = [];
   persist();
-  renderDirectory();
-  renderCompare();
+  updateSelection();
   $('compare-entry').focus();
 });
 $('route').addEventListener('change',renderRoute);
-$('apply-route').addEventListener('click',() => addStack(routes[$('route').value].steps.map(([id]) => id)));
+const apply = $('apply-route');
+function resetApply() {
+  clearTimeout(apply.resetLabel);
+  apply.classList.remove('confirmed');
+  apply.textContent = 'Add route to stack';
+}
+$('route').addEventListener('change',resetApply);
+apply.addEventListener('click',() => {
+  resetApply();
+  const ids = routes[$('route').value].steps.map(([id]) => id);
+  const oldLength = state.stack.length;
+  addStack(ids);
+  const added = state.stack.length - oldLength;
+  const complete = ids.every(id => state.stack.includes(id));
+  apply.classList.toggle('confirmed',complete);
+  apply.textContent = added ? added + ' added to stack' : complete ? 'Already in stack' : 'Make room in stack';
+  apply.resetLabel = setTimeout(resetApply,1800);
+});
 $('stack-add').addEventListener('click',() => addStack([$('stack-entry').value]));
 $('export').addEventListener('click',downloadStack);
 $('evidence-query').addEventListener('input',renderLedger);
@@ -300,12 +363,18 @@ document.addEventListener('click',event => {
     filterCategory(category);
   }
   if (detail) {
-    if (!dialog.open) returnFocus = button;
+    if (!dialog.open) {
+      returnFocus = button.closest('[aria-hidden]') ? $('motion-control') : button;
+    }
     showDetail(detail);
   }
   if (compare) {
-    toggleCompare(compare);
-    if (dialog.open) showDetail(state.detail);
+    if (!toggleCompare(compare)) return;
+    if (dialog.open) {
+      const selected = state.compare.includes(compare);
+      button.textContent = selected ? 'Remove from comparison' : 'Add to comparison';
+      button.setAttribute('aria-pressed',String(selected));
+    }
     else if (!button.isConnected) {
       ($('entries').querySelector('[data-compare="' + compare + '"]')?.closest('section:not([hidden])')
         ? $('entries').querySelector('[data-compare="' + compare + '"]') : $('compare-entry')).focus();
@@ -313,12 +382,19 @@ document.addEventListener('click',event => {
   }
   if (stackAdd) {
     addStack([stackAdd]);
-    showDetail(state.detail);
+    if (state.stack.includes(stackAdd)) {
+      button.textContent = 'In your stack';
+      button.disabled = true;
+      acknowledge(button);
+    } else {
+      button.textContent = 'Stack full';
+    }
   }
   if (stackRemove) {
+    const previous = state.stack;
     state.stack = state.stack.filter(id => id !== stackRemove);
     persist();
-    renderStack();
+    renderStack(previous);
     $('stack-entry').focus();
   }
 });

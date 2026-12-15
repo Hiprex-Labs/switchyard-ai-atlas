@@ -1,0 +1,165 @@
+:root {
+  --quick:140ms;
+  --shift:230ms;
+  --ease:cubic-bezier(.2,.72,.24,1);
+}
+.model-strip {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:10px 0;
+  border-block:1px solid var(--line);
+}
+.model-strip > a {
+  font-weight:800;
+  color:var(--blue-dark);
+  white-space:nowrap;
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  text-decoration:none;
+}
+.model-strip > a:last-child {margin-left:auto;color:var(--muted);font-size:12px}
+.model-strip a:hover,.model-group button:hover span {text-decoration:underline;text-underline-offset:4px}
+#motion-control {
+  display:none;
+  color:var(--blue-dark);
+  background:none;
+  padding:0;
+  width:44px;
+  flex:none;
+  place-items:center;
+}
+#motion-control:hover {background:#e4e9fb;border-color:#8795e2}
+#motion-control.paused .pause, #motion-control:not(.paused) .play {display:none}
+.model-window {flex:1;min-width:0;min-height:56px}
+.model-group {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:6px 22px;
+}
+.model-group .product-link {
+  --logo-size:28px;
+  padding:0 3px;
+  border:0;
+  background:none;
+  font:700 16px/1.2 var(--display);
+  white-space:nowrap;
+  gap:9px;
+  letter-spacing:-.03em;
+}
+.model-group[aria-hidden] {display:none}
+@media (max-width:1120px) {
+  .model-strip > a:last-child span:first-child {display:none}
+}
+@media (max-width:800px) {
+  .model-strip {display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:4px 0 7px}
+  .model-window {grid-row:2;grid-column:1/-1}
+  .model-strip > a:last-child {grid-column:2;grid-row:1}
+  .model-strip > a:last-child span:first-child {display:inline}
+  .model-group .product-link {font-size:15px;--logo-size:25px}
+}
+@media (max-width:365px) {
+  .model-strip > a:last-child span:first-child {display:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .can-flow #motion-control {display:grid}
+  .can-flow .model-window {
+    overflow:clip;
+    padding:6px 0;
+    mask-image:linear-gradient(to right,transparent,black 16px,black calc(100% - 16px),transparent);
+  }
+  .can-flow .model-window:focus-within {mask-image:none}
+  .can-flow .model-track {display:flex;width:max-content}
+  .can-flow .model-group {
+    --spacing:clamp(32px,3.8vw,60px);
+    display:flex;
+    flex-wrap:nowrap;
+    flex:none;
+    gap:var(--spacing);
+    padding-right:var(--spacing);
+  }
+  .can-flow .model-track {padding-left:8px}
+  @media (max-width:800px) {
+    .can-flow .model-strip {grid-template-columns:auto minmax(0,1fr)}
+    .can-flow .model-window {grid-column:2}
+    .can-flow #motion-control {grid-column:1;grid-row:2}
+  }
+}
+#tracks path {stroke:#637298;stroke-width:1}
+#tracks.all path {stroke:#a7b6f9}
+#tracks path.preview {stroke:#c3d6ff;stroke-width:1.75}
+#tracks path.selected {stroke:var(--lime);stroke-width:1.7}
+#tracks path.pulse {
+  opacity:0;
+  stroke:#fff;
+  stroke-width:3.6;
+  stroke-dasharray:.06 1.1;
+  stroke-linecap:round;
+}
+.signal .node.adjacent:not([aria-pressed=true]) {border-color:#95a384}
+.signal .node:is(:hover,:focus-visible):not([aria-pressed=true]) {background:#344577;border-color:#dbe3ff}
+.signal .node:hover {filter:none}
+#entries {overflow:clip;overflow-clip-margin:6px}
+nav a::after {
+  content:"";
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  right:0;
+  height:3px;
+  background:var(--blue);
+  transform:scaleX(0);
+  transform-origin:left;
+}
+nav a:is(:hover,:focus-visible,[aria-current]) {color:var(--blue)}
+nav a:is(:hover,:focus-visible,[aria-current])::after {transform:scaleX(1)}
+nav a:hover:not([aria-current])::after {opacity:.45}
+.entry-name:focus-visible {background:#e8ecf9}
+.add[data-full] {font-size:14px;background:#e4e9fb}
+.detail-actions [aria-pressed=true] {background:var(--lime)}
+@media(prefers-reduced-motion:no-preference) {
+  button,a,select,.search {
+    transition:background-color var(--quick),border-color var(--quick),color var(--quick),filter var(--quick),box-shadow var(--quick);
+  }
+  :is(button,a,select):focus-visible {animation:focus-in var(--quick) var(--ease)}
+  .search:focus-within {box-shadow:0 0 0 5px #243fdb12}
+  nav a::after,.entry-name>span:last-child,.node img,.mark i,.primary span,.plain span,#graph-detail span {
+    display:inline-block;
+    transition:transform var(--shift) var(--ease),opacity var(--quick);
+  }
+  .brand:is(:hover,:focus-visible) .mark i:first-child {transform:translateX(2px) rotate(-27deg)}
+  .brand:is(:hover,:focus-visible) .mark i:last-child {transform:translateX(-3px) rotate(-27deg)}
+  .entry-name:is(:hover,:focus-visible)>span:last-child,#graph-detail:is(:hover,:focus-visible) span {transform:translate(2px,-2px)}
+  .hero-actions a:is(:hover,:focus-visible) span {transform:translateX(3px)}
+  .node:is(:hover,:focus-visible) img {transform:scale(1.09)}
+  button:active:not(:disabled),a.primary:active {box-shadow:inset 0 0 0 2px #17268240}
+  #tracks path:not(.pulse) {transition:stroke var(--shift),stroke-width var(--shift)}
+  dialog[open] {animation:open-record var(--shift) var(--ease)}
+  dialog[open]::backdrop {animation:veil 180ms ease-out}
+  @keyframes open-record {from {opacity:0;transform:translateY(12px) scale(.989)}}
+  @keyframes veil {from {opacity:0}}
+  @keyframes focus-in {from {outline-offset:1px}}
+}
+@media (min-width:621px) and (max-width:740px) {
+  .mast-inner {gap:14px;grid-template-columns:auto 1fr auto}
+  .mast-inner nav {justify-content:center;gap:14px}
+  .mast-inner .quick {min-width:44px;justify-content:center}
+  .mast-inner .quick kbd {display:none}
+}
+@media (max-width:760px) {
+  .directory-grid {grid-template-columns:1fr}
+  .bench-grid {grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .primary b {transition:transform var(--shift) var(--ease)}
+  .primary:is(:hover,:focus-visible) b {transform:translate(2px,-2px)}
+}
+
+#apply-route {min-width:185px}
+#apply-route.confirmed {background:var(--lime);color:var(--night);border-color:#838e51}
+#nav-count[hidden] {display:inline-block!important;visibility:hidden}
+nav a[href="#compare"] {gap:4px}
