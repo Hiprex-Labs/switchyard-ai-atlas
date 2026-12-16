@@ -30,7 +30,7 @@ function mountArena(root){
   const labels={design:'Visual design',usability:'Ease of use',functionality:'Functionality',performance:'Performance',accuracy:'Information accuracy',mobile:'Mobile experience',satisfaction:'Overall satisfaction'};
   const axisLabels={overall:'Overall preference',design:'Visual design',usability:'Ease of use',features:'Features',research:'Research depth',accuracy:'Information accuracy',performance:'Performance',mobile:'Mobile experience'};
   const projectNames={switchyard:'Switchyard',patchbay:'Patchbay'};
-  const titles={review:'Leave a review',bug:'Report a bug',feature:'Suggest a feature',correction:'Report outdated information',security:'Report a private security concern',reviews:'Community reviews',votes:'Vote and compare',profile:'Reviewer profile',privacy:'Community privacy'};
+  const titles={share:'Share feedback',review:'Leave a review',bug:'Report a bug',feature:'Suggest a feature',correction:'Report outdated information',security:'Private security report',reviews:'Community reviews',votes:'Vote & compare',profile:'Reviewer profile',privacy:'Community privacy'};
   const options=object=>Object.entries(object).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
   const el=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
   const get=key=>{try{return localStorage.getItem('hiprex-arena-'+key)||'';}catch{return '';}};
@@ -144,16 +144,54 @@ function mountArena(root){
     const restore=$('arena-restore');restore.onsubmit=e=>{e.preventDefault();act(restore,async data=>data.get('recovery'),token=>signedIn(token));};
     if(key) await signedIn(key);
   }
-  async function open(next,opener){
+  const feedbackOptions = [
+    ['review','Rate your experience and tell us what worked.','<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>'],
+    ['bug','Tell us what broke and how to reproduce it.','<rect x="7" y="6" width="10" height="14" rx="5"/><path d="M9 3l2 3m4-3-2 3M4 10l3 2m10 0 3-2M4 17l3-2m10 0 3 2M12 11v9"/>'],
+    ['feature','Describe what you’d like Switchyard to do.','<path d="M9 18h6m-5 3h4m-5-6c0-2-3-3-3-7a6 6 0 1 1 12 0c0 4-3 5-3 7H9Z"/>'],
+    ['correction','Flag a stale entry, claim, or source.','<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8m-8 4h5"/>'],
+    ['security','Report a vulnerability privately to Hiprex Labs.','<path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Z"/><rect x="9.5" y="10" width="5" height="5" rx="1"/><path d="M11 10V8a1 1 0 0 1 2 0v2"/>']
+  ];
+  const back=$('arena-back');
+  let lastOption;
+  function showFeedbackMenu(){
+    const list=el('div');
+    list.className='arena-menu';
+    for(const [id,description,icon] of feedbackOptions){
+      const button=el('button');
+      button.type='button';
+      button.className='arena-option';
+      button.dataset.feedbackOption=id;
+      button.innerHTML='<span class="arena-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+icon+'</svg></span>';
+      const text=el('span');
+      text.append(el('strong',titles[id]),el('small',description));
+      const arrow=el('span','›');
+      arrow.setAttribute('aria-hidden','true');
+      button.append(text,arrow);
+      button.onclick=()=>{lastOption=id;open(id);};
+      list.append(button);
+    }
+    panel.append(list);
+  }
+  function transitionPanel(){
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      panel.animate([{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:140,easing:'ease-out'});
+  }
+  async function open(next,opener,restoreOption=false){
     current++;const turn=current;mode=next;
-    if(opener)returnTo=opener;
+    if(opener){returnTo=opener;lastOption=undefined;}
     $('arena-title').textContent=titles[next];
     message('');
     if(!dialog.open)dialog.showModal();
     panel.replaceChildren();
-    $('arena-close').focus();
+    back.hidden=!feedbackOptions.some(([id])=>id===next);
+    dialog.scrollTop=0;
+    $('arena-title').focus({preventScroll:true});
+    transitionPanel();
     try{
-      if(next==='reviews')await showReviews();
+      if(next==='share'){
+        showFeedbackMenu();
+        if(restoreOption && lastOption) panel.querySelector('[data-feedback-option="'+lastOption+'"]')?.focus();
+      }else if(next==='reviews')await showReviews();
       else if(next==='votes')await showVotes();
       else if(next==='profile')await showProfile();
       else if(next==='privacy'){
@@ -165,6 +203,7 @@ function mountArena(root){
       else feedback();
     }catch(error){if(turn===current)message(error.message);}
   }
+  back.onclick=()=>open('share',null,true);
   $('arena-close').onclick=()=>dialog.close();
   dialog.addEventListener('close',()=>{current++;returnTo?.focus();returnTo=null;});
   for(const button of document.querySelectorAll('[data-arena]')) button.onclick=()=>open(button.dataset.arena,dialog.open?null:button);
