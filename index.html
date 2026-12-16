@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q/bq4DV8KXvl4eqLUr0UxkaksdeeASsFVJoa/11BRi4='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://hiprex-arena.hiprex-labs.workers.dev; script-src 'self' 'sha256-q/bq4DV8KXvl4eqLUr0UxkaksdeeASsFVJoa/11BRi4='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Find, compare and connect AI models, coding agents and developer tools. Check primary sources and plan a workflow.">
@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="style.css?v=2bb6a7b25cd0">
   <link rel="stylesheet" href="motion.css?v=415fbb4382bd">
   <script type="module" src="app.js?v=1050260aab42"></script>
-  <link rel="canonical" href="https://hiprex-labs.github.io/switchyard-ai-atlas/">
+<link rel="stylesheet" href="arena.css?v=99e2f1049db9"><script type="module" src="arena.js?v=1b3620e1c09e"></script>  <link rel="canonical" href="https://hiprex-labs.github.io/switchyard-ai-atlas/">
   <link rel="alternate" type="application/rss+xml" title="Switchyard updates" href="https://hiprex-labs.github.io/switchyard-ai-atlas/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Switchyard | Hiprex Labs">
@@ -309,9 +309,7 @@
   </main>
   <footer><div class="shell footer-inner"><a class="brand" href="#map">Switchyard</a><a href="https://github.com/Hiprex-Labs">Hiprex Labs ↗</a><a href="#evidence">Sources and methodology</a></div>
     <div class="shell footer-details">
-      <section><h2>Community</h2><p>Share feedback, flag outdated information, report bugs or suggest features through the public issue tracker.</p>
-      <div class="footer-links"><a href="https://github.com/Hiprex-Labs/switchyard-ai-atlas/issues/new?title=Feedback%3A%20">Share feedback ↗</a><a href="https://github.com/Hiprex-Labs/switchyard-ai-atlas/issues/new?title=Bug%3A%20">Report a bug ↗</a><a href="https://github.com/Hiprex-Labs/switchyard-ai-atlas/issues/new?title=Suggestion%3A%20">Suggest a feature ↗</a><a href="https://github.com/Hiprex-Labs/switchyard-ai-atlas/issues/new?title=Outdated%20information%3A%20">Report outdated information ↗</a></div>
-      <p class="footer-muted">Community reviews, private feedback and voting will be available through Hiprex Labs AI Arena when it launches.</p></section>
+      <section data-arena-root data-api="https://hiprex-arena.hiprex-labs.workers.dev/" data-project="switchyard" data-version="arena-1"><h2>Community</h2><p>Share feedback with Hiprex Labs or explore community reviews and votes.</p><div class="arena-links"><button type="button" data-arena="review">Leave a review</button><button type="button" data-arena="bug">Report a bug</button><button type="button" data-arena="feature">Suggest a feature</button><button type="button" data-arena="correction">Report outdated information</button><button type="button" data-arena="reviews">Community reviews</button><button type="button" data-arena="votes">Vote and compare</button><button type="button" data-arena="profile">Reviewer profile</button><button type="button" data-arena="security">Private security report</button><button type="button" data-arena="privacy">Privacy notice</button></div></section>
       <section><h2><span aria-hidden="true">♡</span> Support Hiprex Labs</h2><p>Switchyard is free to use. Supporting independent development is optional.</p><div class="support-action"><a class="primary" style="background:#72a4f2;color:#12213a;border-color:#72a4f2;font-size:14px;gap:8px;margin-top:6px" href="https://ko-fi.com/hiprexlabs" target="_blank" rel="noopener noreferrer"><img src="brands/kofi-cup.png" width="26" height="18" style="object-fit:contain" alt=""><span>Support on Ko-fi</span></a></div></section>
     </div></footer>
   <dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-body"><h2 id="share-title">Share this selection</h2><p>Anyone with this link can preview these entries.</p><label for="share-url">Share URL</label><input id="share-url" type="url" readonly><div class="inline"><button id="share-copy">Copy link</button><button id="share-close">Close</button></div><p id="share-status" role="status"></p></div></dialog>
@@ -319,4 +317,4 @@
   <p id="storage-error" class="shell notice" role="status" hidden></p>
   <p id="announcement" class="sr" role="status"></p>
   
-</body></html>
+<dialog id="arena" aria-labelledby="arena-title"><div class="arena-shell"><div class="arena-head"><h2 id="arena-title">Community</h2><button id="arena-close" type="button">Close</button></div><p id="arena-status" role="status"></p><div id="arena-content"></div></div></dialog></body></html>

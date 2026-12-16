@@ -1,0 +1,32 @@
+#arena {width:min(680px,calc(100% - 24px))}
+#arena::backdrop {background:#0b1528b8}
+#arena .arena-shell {padding:clamp(16px,4vw,30px)}
+#arena .arena-head {display:flex;align-items:start;justify-content:space-between;gap:12px}
+#arena h2 {margin-top:0;font-size:clamp(1.4rem,4vw,2rem)}
+#arena h3 {margin:14px 0 6px}
+#arena h4 {margin:0 0 4px}
+#arena form {display:grid;gap:12px;margin:12px 0}
+#arena label {display:grid;gap:4px;min-width:0;font-weight:650}
+#arena input:not([type=radio]),#arena textarea,#arena select {width:100%;padding:8px;min-height:44px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:5px;font:inherit;box-sizing:border-box}
+#arena fieldset {border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+#arena textarea {resize:vertical}
+#arena button[type=submit] {justify-self:start}
+#arena .arena-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;align-items:end}
+#arena .arena-stars {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:290px}
+#arena .arena-stars label {position:relative;display:grid;place-items:center;min-height:44px;cursor:pointer;font-size:1.75rem;color:var(--muted)}
+#arena .arena-stars input {position:absolute;opacity:0}
+#arena .arena-stars label:has(input:checked),#arena .arena-stars label:has(~label input:checked) {color:var(--blue)}
+#arena .arena-stars label:has(input:focus-visible) {outline:2px solid var(--blue);outline-offset:2px}
+#arena summary {cursor:pointer;padding:7px 0}
+#arena .arena-note,#arena small {color:var(--muted)}
+#arena-status:not(:empty) {padding:10px 0;font-weight:700}
+#arena article {background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.arena-meter {display:grid;gap:3px;margin:7px 0}
+.arena-meter progress {width:100%;accent-color:var(--blue)}
+.arena-links {display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.arena-links button {min-height:44px;text-align:left}
+@media (prefers-reduced-motion:no-preference) {
+ #arena[open] {animation: arena-enter 180ms ease-out}
+ #arena .arena-meter progress {animation: arena-enter 240ms ease-out}
+ @keyframes arena-enter {from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+}
