@@ -1,0 +1,47 @@
+<!doctype html>
+<html class="static-page" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JSBvRmRIPmeFxAGs2Ih2crZ4NAgRh4JKPlfpOsNFz6w='; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Use Playwright Test to verify a known browser flow and optionally add Playwright MCP to inspect an unfamiliar one.">
+  <title>How to test a web app | Switchyard | Hiprex Labs</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../../style.css?v=2bb6a7b25cd0">
+  <link rel="stylesheet" href="../../motion.css?v=415fbb4382bd">
+  <link rel="stylesheet" href="../../static.css?v=7145255aac2f">
+  <link rel="canonical" href="https://hiprex-labs.github.io/switchyard-ai-atlas/guides/test-a-web-app/">
+  <link rel="alternate" type="application/rss+xml" title="Switchyard updates" href="https://hiprex-labs.github.io/switchyard-ai-atlas/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Switchyard | Hiprex Labs">
+  <meta property="og:title" content="How to test a web app | Switchyard | Hiprex Labs">
+  <meta property="og:description" content="Use Playwright Test to verify a known browser flow and optionally add Playwright MCP to inspect an unfamiliar one.">
+  <meta property="og:url" content="https://hiprex-labs.github.io/switchyard-ai-atlas/guides/test-a-web-app/">
+  <meta property="og:image" content="https://hiprex-labs.github.io/switchyard-ai-atlas/share-card.png">
+  <meta property="og:image:alt" content="Switchyard, an AI ecosystem atlas by Hiprex Labs">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to test a web app | Switchyard | Hiprex Labs">
+  <meta name="twitter:description" content="Use Playwright Test to verify a known browser flow and optionally add Playwright MCP to inspect an unfamiliar one.">
+  <meta name="twitter:image" content="https://hiprex-labs.github.io/switchyard-ai-atlas/share-card.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to test a web app","description":"Use Playwright Test to verify a known browser flow and optionally add Playwright MCP to inspect an unfamiliar one.","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/guides/test-a-web-app/","author":{"@type":"Organization","name":"Hiprex Labs"},"image":["https://hiprex-labs.github.io/switchyard-ai-atlas/share-card.png"]}</script>
+  <script type="module" src="../../static-theme.js?v=5a4f235e673e"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><div class="shell static-mast"><a class="brand" href="../../">Switchyard</a><a href="../../#directory">Directory</a><a href="../../#workbench">Workbench</a><button type="button" id="theme" aria-label="Toggle dark theme" aria-pressed="false" hidden>◐</button></div></header>
+  <main id="main" class="shell static-main" tabindex="-1"><article class="static-record"><p class="edition">Workflow guide · Browser testing</p>
+  <h1 class="static-title">How to test a web app</h1>
+  <p class="static-lead">Start with one repeatable user journey. Add guided browser inspection when you need to understand an unfamiliar flow.</p>
+  <p>Source review <time datetime="2026-12-15">15 December 2026</time></p>
+  <ol>
+  <li><h2>Write a regression test with Playwright</h2><p>Choose an outcome a user can verify, for example that a locally hosted contact form shows a confirmation. Run it in a clean browser context. Add the test to CI once it reliably reproduces the journey.</p><p><a href="../../entries/playwright/">Playwright entry</a> · <a href="https://playwright.dev/docs/intro" rel="noopener">Official Playwright Test setup</a></p></li>
+  <li><h2>Inspect the flow with Playwright MCP</h2><p>For guided inspection, a compatible MCP client can ask Microsoft’s server to navigate and inspect browser pages. Use a disposable browser profile with test data. Save repeatable assertions in the test suite.</p><p><a href="../../entries/playwright-mcp/">Server entry</a> · <a href="https://github.com/microsoft/playwright-mcp#readme" rel="noopener">Microsoft server setup and capabilities</a></p></li>
+  <li><h2>Check the host and server configuration</h2><p>MCP supplies the interface between host and server. Check your host’s connection support and the server’s transport options. A working connection depends on the client configuration and protocol versions.</p><p><a href="../../entries/mcp/">Protocol entry</a> · <a href="https://modelcontextprotocol.io/specification/latest" rel="noopener">MCP specification</a></p></li>
+  </ol>
+  <p><a class="primary" href="../../#workbench">Open Workbench</a></p></article></main>
+  <footer><div class="shell footer-inner"><a class="brand" href="../../">Switchyard</a><span>Hiprex Labs</span><a href="../../feed.xml">Updates (RSS)</a><a href="../../#evidence">Methodology</a></div></footer>
+</body>
+</html>

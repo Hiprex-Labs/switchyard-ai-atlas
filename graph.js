@@ -1,5 +1,5 @@
-import { cue, arrive, reduced } from './motion.js?v=5f2a5aea217e';
-import { links } from './data.js?v=abcae7f7ca32';
+import { cue, arrive, reduced } from './motion.js?v=dc1590c895d4';
+import { links } from './data.js?v=739adbcc43b0';
 
 // Keep labels in document order so both the keyboard and the eye can follow the columns.
 const nodes = [
@@ -46,9 +46,12 @@ export function mountGraph(entries, detail) {
     layer.append(button);
   }
 
-  const edges = links.filter(({from,to}) => points.has(from) && points.has(to)).map(({from,to}) => {
+  const edges = links.filter(({from,to,kind}) => points.has(from) && points.has(to) && (!kind || kind === 'documented' || kind === 'tested')).map(({from,to,label}) => {
     const rail = document.createElementNS(tracks.namespaceURI,'path');
     const pulse = rail.cloneNode();
+    const title = document.createElementNS(tracks.namespaceURI,'title');
+    title.textContent = entries.get(from).name + ' · ' + label + ' · ' + entries.get(to).name;
+    rail.append(title);
     pulse.classList.add('pulse');
     pulse.setAttribute('pathLength','1');
     tracks.append(rail);
@@ -103,7 +106,7 @@ export function mountGraph(entries, detail) {
     }
     const count = links.filter(({from,to}) => from === id || to === id).length;
     const visible = edges.filter(e => e.touches(id)).length;
-    status.textContent = entries.get(id).name + ' · ' + visible + ' of ' + count + ' links shown';
+    status.textContent = entries.get(id).name + ' · ' + visible + ' map links · ' + count + ' catalog relationships';
     if (animate) {
       trace(id);
       arrive(status,3);
@@ -122,6 +125,8 @@ export function mountGraph(entries, detail) {
   const observer = new ResizeObserver(layout);
   observer.observe(panel);
   for (const button of buttons.values()) observer.observe(button);
+  const example = document.querySelector('#graph-example');
+  example?.addEventListener('click', () => select('playwright-mcp'));
   select(active,false);
   layout();
 }

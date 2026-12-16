@@ -2,78 +2,321 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q/bq4DV8KXvl4eqLUr0UxkaksdeeASsFVJoa/11BRi4='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A sourced field guide to the tools, models, and protocols behind AI development.">
+  <meta name="description" content="Find, compare and connect AI models, coding agents and developer tools. Check primary sources and plan a workflow.">
   <meta name="theme-color" content="#f5f4ed">
-  <title>Switchyard — An atlas for building with AI</title>
+  <title>Switchyard · AI ecosystem atlas | Hiprex Labs</title>
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="modulepreload" href="data.js?v=abcae7f7ca32">
-  <link rel="modulepreload" href="motion.js?v=87e746d0575d">
-  <link rel="modulepreload" href="graph.js?v=5a9c0c596667">
+  <link rel="modulepreload" href="data.js?v=739adbcc43b0">
+  <link rel="modulepreload" href="motion.js?v=dc1590c895d4">
+  <link rel="modulepreload" href="graph.js?v=356ef5f11cf9">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css?v=2bb6a7b25cd0">
-  <link rel="stylesheet" href="motion.css?v=ffac4d7756ad">
-  <script type="module" src="app.js?v=7f8dbef854ab"></script>
+  <link rel="stylesheet" href="motion.css?v=415fbb4382bd">
+  <script type="module" src="app.js?v=1050260aab42"></script>
+  <link rel="canonical" href="https://hiprex-labs.github.io/switchyard-ai-atlas/">
+  <link rel="alternate" type="application/rss+xml" title="Switchyard updates" href="https://hiprex-labs.github.io/switchyard-ai-atlas/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Switchyard | Hiprex Labs">
+  <meta property="og:title" content="Switchyard · AI ecosystem atlas | Hiprex Labs">
+  <meta property="og:description" content="Find, compare and connect AI models, coding agents and developer tools. Check primary sources and plan a workflow.">
+  <meta property="og:url" content="https://hiprex-labs.github.io/switchyard-ai-atlas/">
+  <meta property="og:image" content="https://hiprex-labs.github.io/switchyard-ai-atlas/share-card.png">
+  <meta property="og:image:alt" content="Switchyard, an AI ecosystem atlas by Hiprex Labs">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Switchyard · AI ecosystem atlas | Hiprex Labs">
+  <meta name="twitter:description" content="Find, compare and connect AI models, coding agents and developer tools. Check primary sources and plan a workflow.">
+  <meta name="twitter:image" content="https://hiprex-labs.github.io/switchyard-ai-atlas/share-card.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Switchyard directory","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/","numberOfItems":40,"itemListElement":[{"@type":"ListItem","position":1,"name":"Codex CLI","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/codex/"},{"@type":"ListItem","position":2,"name":"Claude Code","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/claude-code/"},{"@type":"ListItem","position":3,"name":"Gemini CLI","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/gemini-cli/"},{"@type":"ListItem","position":4,"name":"Aider","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/aider/"},{"@type":"ListItem","position":5,"name":"Grok Build (formerly Cursor)","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/cursor/"},{"@type":"ListItem","position":6,"name":"GitHub Copilot CLI","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/copilot/"},{"@type":"ListItem","position":7,"name":"GPT-5 mini","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/gpt-mini/"},{"@type":"ListItem","position":8,"name":"Gemini 2.5 Flash","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/gemini-flash/"},{"@type":"ListItem","position":9,"name":"Qwen3-8B","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/qwen/"},{"@type":"ListItem","position":10,"name":"DeepSeek-R1","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/deepseek/"},{"@type":"ListItem","position":11,"name":"Llama 3.3 70B Instruct","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/llama/"},{"@type":"ListItem","position":12,"name":"Ollama","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/ollama/"},{"@type":"ListItem","position":13,"name":"llama.cpp","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/llama-cpp/"},{"@type":"ListItem","position":14,"name":"Playwright","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/playwright/"},{"@type":"ListItem","position":15,"name":"Visual Studio Code","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/vscode/"},{"@type":"ListItem","position":16,"name":"MCP Inspector","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/inspector/"},{"@type":"ListItem","position":17,"name":"Context7","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/context7/"},{"@type":"ListItem","position":18,"name":"GitHub MCP Server","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/github-mcp/"},{"@type":"ListItem","position":19,"name":"Playwright MCP","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/playwright-mcp/"},{"@type":"ListItem","position":20,"name":"Filesystem MCP","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/filesystem/"},{"@type":"ListItem","position":21,"name":"Fetch MCP","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/fetch/"},{"@type":"ListItem","position":22,"name":"Agent Skills","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/skill-format/"},{"@type":"ListItem","position":23,"name":"Frontend Design","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/frontend/"},{"@type":"ListItem","position":24,"name":"Hugging Face Skills","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/hf-skills/"},{"@type":"ListItem","position":25,"name":"Model Context Protocol","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/mcp/"},{"@type":"ListItem","position":26,"name":"Hugging Face Hub","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/hf-hub/"},{"@type":"ListItem","position":27,"name":"Cline","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/cline/"},{"@type":"ListItem","position":28,"name":"Windsurf Cascade","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/windsurf/"},{"@type":"ListItem","position":29,"name":"Continue","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/continue/"},{"@type":"ListItem","position":30,"name":"Zed","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/zed/"},{"@type":"ListItem","position":31,"name":"LM Studio","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/lmstudio/"},{"@type":"ListItem","position":32,"name":"vLLM","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/vllm/"},{"@type":"ListItem","position":33,"name":"OpenRouter","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/openrouter/"},{"@type":"ListItem","position":34,"name":"Agent Client Protocol","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/acp/"},{"@type":"ListItem","position":35,"name":"Agent2Agent Protocol","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/a2a/"},{"@type":"ListItem","position":36,"name":"GPT-6.1 Terra","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/gpt-terra/"},{"@type":"ListItem","position":37,"name":"Claude Sonnet 5.5","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/sonnet-55/"},{"@type":"ListItem","position":38,"name":"Gemini 3.5 Flash-Lite","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/gemini-35-lite/"},{"@type":"ListItem","position":39,"name":"Mistral Small 4","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/mistral-small-4/"},{"@type":"ListItem","position":40,"name":"GPT-6.3 Astra","url":"https://hiprex-labs.github.io/switchyard-ai-atlas/entries/gpt-astra/"}]}</script>
+  <link rel="stylesheet" href="static.css?v=7145255aac2f">
+  <noscript><link rel="stylesheet" href="no-script.css?v=ddd36834fbe0"></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast"><div class="shell mast-inner">
-    <a class="brand" href="#map"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Switchyard<small>AI ecosystem atlas</small></a>
+    <a class="brand" href="#map"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Switchyard<small>by Hiprex Labs</small></a>
     <nav aria-label="Main"><a href="#map">Map</a><a href="#directory">Directory</a><a href="#compare">Compare <span id="nav-count" hidden></span></a><a href="#workbench">Workbench</a></nav>
-    <button class="quick" id="quick-search" aria-label="Search the directory"><span aria-hidden="true">⌕</span><kbd>/</kbd></button>
+    <div class="mast-actions"><button id="theme" type="button" aria-label="Toggle dark theme" aria-pressed="false">◐</button><button class="quick" id="quick-search" aria-label="Search the directory"><span aria-hidden="true">⌕</span><kbd>/</kbd></button></div>
   </div></header>
   <main id="main" class="shell" tabindex="-1">
     <section id="map" aria-labelledby="map-title">
       <div class="hero">
         <div class="intro">
           <div class="edition"><span></span> THE FIELD GUIDE TO AI DEVELOPMENT</div>
-          <h1 id="map-title">See how it all<br>connects<span>.</span></h1>
-          <p>Explore the models, coding agents, and protocols behind AI development. Follow a connection or look up a tool to see where it fits.</p>
-          <div class="hero-actions"><a class="primary" href="#directory">Explore directory <b aria-hidden="true">↗</b></a><a class="plain" href="#workbench">Build a stack <span aria-hidden="true">→</span></a></div>
+          <h1 id="map-title">Choose your <span>AI stack.</span></h1>
+          <p>Find tools for your development workflow. Compare alternatives, trace their connections to primary sources, and build a plan you can share.</p>
+          <div class="hero-actions"><a class="primary" href="#directory">Explore directory <b aria-hidden="true">→</b></a><a class="plain" href="#workbench">Open Workbench <span aria-hidden="true">→</span></a></div>
         </div>
         <div class="signal" aria-labelledby="signal-title">
-          <div class="graph-header"><div><span class="signal-label"><i></i> ECOSYSTEM MAP</span><h2 id="signal-title">The interoperability layer</h2></div><button id="graph-toggle" aria-pressed="false" title="Emphasize every link on the map">All links</button></div>
+          <div class="graph-header"><div><span class="signal-label"><i></i> ECOSYSTEM MAP</span><h2 id="signal-title">How the tools connect</h2></div><button id="graph-toggle" aria-pressed="false" title="Emphasize every link on the map">Highlight all</button></div>
+          <p class="graph-instructions">Select a node or <button id="graph-example">trace browser testing</button>. <a href="guides/test-a-web-app/">See a browser testing example →</a></p>
           <div id="graph"><svg id="tracks" aria-hidden="true" fill="none"></svg><div id="nodes"></div></div>
-          <div class="graph-foot"><span id="graph-status" aria-live="polite"></span><button id="graph-detail">View connections <span aria-hidden="true">↗</span></button></div>
+          <div class="graph-foot"><span id="graph-status" aria-live="polite"></span><button id="graph-detail">All connections <span aria-hidden="true">→</span></button></div>
         </div>
       </div>
-      <div class="model-strip"><a href="#models">Models ↗</a>
+      <div class="model-strip"><a href="#models">Browse models →</a>
+        <button id="motion-control" hidden type="button" aria-label="Pause model motion" aria-pressed="false">Ⅱ</button>
         <div class="model-window"><div class="model-track"><div id="model-list" class="model-group"></div></div></div>
-        <a href="#evidence"><span>Source review</span><time datetime="2026-12-15">15 Dec 2026</time><span aria-hidden="true">↗</span></a></div>
+        <a href="#evidence"><span>Last reviewed</span><time datetime="2026-12-16">16 Dec 2026</time><span aria-hidden="true">→</span></a></div>
     </section>
     <section class="section" id="directory" aria-labelledby="directory-title">
-      <div class="section-head"><div><h2 id="directory-title">Field directory</h2><p>Explore <span id="total-count"></span> entries and <span id="link-count"></span> documented connections.</p></div><span id="result-count" class="count" role="status"></span></div>
-      <div class="controls"><div class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="Search entries" placeholder="Search models, tools, or publishers…"><kbd>/</kbd></div><label class="sort">Sort <select id="sort"><option value="curated">Featured</option><option value="name">Name A–Z</option><option value="publisher">Publisher</option><option value="links">Most connected</option></select></label></div>
+      <div class="section-head"><div><h2 id="directory-title">Field directory</h2><p>Explore <span id="total-count">40</span> entries and <span id="link-count">34</span> relationships selected for this atlas.</p></div><span id="result-count" class="count" role="status">40 entries</span></div>
+      <div class="controls"><div class="search"><span aria-hidden="true">⌕</span><input id="query" maxlength="200" type="search" aria-label="Search entries" placeholder="Search models, tools, or publishers…"><kbd>/</kbd></div><label class="sort">Sort <select id="sort"><option value="curated">Curated / relevance</option><option value="name">Name A–Z</option><option value="publisher">Publisher</option><option value="links">Most connected</option></select></label></div>
       <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+      <p class="directory-hint">Open an entry with its name. Use + to add it to Compare. Curated order groups related starting points.</p>
       <div class="directory-grid">
-        <div id="entries"></div>
-        <aside class="guide"><span class="aside-no">FIELD NOTES</span><h3 class="guide-title">Follow the evidence</h3><p>Each record links to primary documentation. A map link identifies a documented relationship and makes no claim about compatibility for every version or setup.</p><a href="#evidence">Open source ledger <span aria-hidden="true">↗</span></a><div class="guide-divider"></div><h3 class="guide-title">Keep a shortlist</h3><p>Choose the <b>+</b> beside an entry to compare up to three in one view.</p><a href="#compare">Open comparison <span aria-hidden="true">↗</span></a></aside>
+        <noscript><p class="empty">Read entries and sources below. Interactive filters, comparisons and workflows require JavaScript. <a href="guides/test-a-web-app/">Read the browser testing guide</a> or <a href="feed.xml">follow updates</a>.</p></noscript><div id="entries"><article class="result static-result"><a class="entry-name" href="entries/codex/">
+    <img class="product-logo" src="brands/openai.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Codex CLI</strong><small>OpenAI · Sandboxed terminal editing</small></span>
+    <em>Coding agents</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/claude-code/">
+    <img class="product-logo" src="brands/claude.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Claude Code</strong><small>Anthropic · Extensible coding sessions</small></span>
+    <em>Coding agents</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/gemini-cli/">
+    <img class="product-logo" src="brands/gemini.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Gemini CLI</strong><small>Google · CLI work with Google models</small></span>
+    <em>Coding agents</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/aider/">
+    <img class="product-logo" src="brands/aider.png" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Aider</strong><small>Aider project · Git-aware editing</small></span>
+    <em>Coding agents</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/cursor/">
+    <img class="product-logo" src="brands/grok.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Grok Build (formerly Cursor)</strong><small>SpaceXSI · Editor-led multi-file editing</small></span>
+    <em>Coding agents</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/copilot/">
+    <img class="product-logo" src="brands/githubcopilot.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>GitHub Copilot CLI</strong><small>GitHub · GitHub-linked terminal workflows</small></span>
+    <em>Coding agents</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/gpt-mini/">
+    <img class="product-logo" src="brands/openai.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>GPT-5 mini</strong><small>OpenAI · Text generation</small></span>
+    <em>Models</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/gemini-flash/">
+    <img class="product-logo" src="brands/gemini.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Gemini 2.5 Flash</strong><small>Google · Multimodal input</small></span>
+    <em>Models</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/qwen/">
+    <img class="product-logo" src="brands/qwen.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Qwen3-8B</strong><small>Qwen · Text generation</small></span>
+    <em>Models</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/deepseek/">
+    <img class="product-logo" src="brands/deepseek.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>DeepSeek-R1</strong><small>DeepSeek · Reasoning</small></span>
+    <em>Models</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/llama/">
+    <img class="product-logo" src="brands/meta.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Llama 3.3 70B Instruct</strong><small>Meta · Text generation</small></span>
+    <em>Models</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/ollama/">
+    <img class="product-logo" src="brands/ollama.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Ollama</strong><small>Ollama · Model serving</small></span>
+    <em>Dev tools</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/llama-cpp/">
+    <img class="product-logo" src="brands/llama-cpp.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>llama.cpp</strong><small>ggml-org · Model serving</small></span>
+    <em>Dev tools</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/playwright/">
+    <img class="product-logo" src="brands/playwright.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Playwright</strong><small>Microsoft · Browser testing</small></span>
+    <em>Dev tools</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/vscode/">
+    <img class="product-logo" src="brands/vscode.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Visual Studio Code</strong><small>Microsoft · Workspace</small></span>
+    <em>Dev tools</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/inspector/">
+    <img class="product-logo" src="brands/mcp.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>MCP Inspector</strong><small>Model Context Protocol · Protocol debugging</small></span>
+    <em>Dev tools</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/context7/">
+    <img class="product-logo" src="brands/context7.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Context7</strong><small>Upstash · Documentation retrieval</small></span>
+    <em>MCP servers</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/github-mcp/">
+    <img class="product-logo" src="brands/github.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>GitHub MCP Server</strong><small>GitHub · Repository access</small></span>
+    <em>MCP servers</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/playwright-mcp/">
+    <img class="product-logo" src="brands/playwright.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Playwright MCP</strong><small>Microsoft · Browser interaction</small></span>
+    <em>MCP servers</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/filesystem/">
+    <img class="product-logo" src="brands/mcp.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Filesystem MCP</strong><small>Model Context Protocol · File access</small></span>
+    <em>MCP servers</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/fetch/">
+    <img class="product-logo" src="brands/mcp.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Fetch MCP</strong><small>Model Context Protocol · Web retrieval</small></span>
+    <em>MCP servers</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/skill-format/">
+    <img class="product-logo" src="brands/agentskills.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Agent Skills</strong><small>Agent Skills project · Portable instructions</small></span>
+    <em>Skills</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/frontend/">
+    <img class="product-logo" src="brands/anthropic.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Frontend Design</strong><small>Anthropic · Interface design</small></span>
+    <em>Skills</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/hf-skills/">
+    <img class="product-logo" src="brands/huggingface.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Hugging Face Skills</strong><small>Hugging Face · Model workflows</small></span>
+    <em>Skills</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/mcp/">
+    <img class="product-logo" src="brands/mcp.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Model Context Protocol</strong><small>MCP project · Tool interoperability</small></span>
+    <em>Protocols</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/hf-hub/">
+    <img class="product-logo" src="brands/huggingface.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Hugging Face Hub</strong><small>Hugging Face · Model distribution</small></span>
+    <em>Integrations</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/cline/">
+    <img class="product-logo" src="brands/cline.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Cline</strong><small>Cline · Approval-based coding</small></span>
+    <em>Coding agents</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/windsurf/">
+    <img class="product-logo" src="brands/windsurf.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Windsurf Cascade</strong><small>Cognition · IDE coding with checkpoints</small></span>
+    <em>Coding agents</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/continue/">
+    <img class="product-logo" src="brands/continue.png" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Continue</strong><small>Continue · Configurable model backends</small></span>
+    <em>Coding agents</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/zed/">
+    <img class="product-logo" src="brands/zed.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Zed</strong><small>Zed Industries · Editor for external agents</small></span>
+    <em>Dev tools</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/lmstudio/">
+    <img class="product-logo" src="brands/lmstudio.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>LM Studio</strong><small>LM Studio · Offline model evaluation</small></span>
+    <em>Dev tools</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/vllm/">
+    <img class="product-logo" src="brands/vllm.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>vLLM</strong><small>vLLM project · High-throughput model serving</small></span>
+    <em>Dev tools</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/openrouter/">
+    <img class="product-logo" src="brands/openrouter.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>OpenRouter</strong><small>OpenRouter · Multi-provider model routing</small></span>
+    <em>Integrations</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/acp/">
+    <img class="product-logo" src="brands/protocol.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Agent Client Protocol</strong><small>Agent Client Protocol project · Editor-to-agent interoperability</small></span>
+    <em>Protocols</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/a2a/">
+    <img class="product-logo" src="brands/protocol.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Agent2Agent Protocol</strong><small>A2A project · Agent-to-agent interoperability</small></span>
+    <em>Protocols</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/gpt-terra/">
+    <img class="product-logo" src="brands/openai.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>GPT-6.1 Terra</strong><small>OpenAI · Visual reasoning and writing</small></span>
+    <em>Models</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/sonnet-55/">
+    <img class="product-logo" src="brands/claude.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Claude Sonnet 5.5</strong><small>Anthropic · General reasoning and coding</small></span>
+    <em>Models</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/gemini-35-lite/">
+    <img class="product-logo" src="brands/gemini.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Gemini 3.5 Flash-Lite</strong><small>Google · High-volume multimodal tasks</small></span>
+    <em>Models</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/mistral-small-4/">
+    <img class="product-logo" src="brands/mistral.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>Mistral Small 4</strong><small>Mistral AI · Multimodal instruct and reasoning</small></span>
+    <em>Models</em><span aria-hidden="true">→</span>
+  </a></article>
+<article class="result static-result"><a class="entry-name" href="entries/gpt-astra/">
+    <img class="product-logo" src="brands/openai.svg" alt="" width="24" height="24" loading="lazy">
+    <span><strong>GPT-6.3 Astra</strong><small>OpenAI · Complex reasoning and coding</small></span>
+    <em>Models</em><span aria-hidden="true">→</span>
+  </a></article></div>
+        <aside class="guide"><span class="aside-no">FIELD NOTES</span><h3 class="guide-title">Follow the evidence</h3><p>Each record links to primary documentation. A map link identifies a documented relationship and makes no claim about compatibility for every version or setup.</p><a href="#evidence">Open source ledger <span aria-hidden="true">→</span></a><div class="guide-divider"></div><h3 class="guide-title">Keep a shortlist</h3><p>Choose the <b>+</b> beside an entry to compare up to three in one view.</p><a href="#compare">Open comparison <span aria-hidden="true">→</span></a></aside>
       </div>
     </section>
     <section class="section" id="compare" aria-labelledby="compare-title" hidden>
-      <div class="section-head"><div><h1 id="compare-title">Comparison bench</h1><p>Compare documented roles, surfaces, requirements, and sources.</p></div><button id="clear-compare">Clear selection</button></div>
+      <div class="section-head"><div><h1 id="compare-title">Comparison bench</h1><p>Compare documented roles, surfaces, requirements, and sources.</p></div><div class="head-actions"><button id="share-compare">Share</button><button id="clear-compare">Clear selection</button></div></div>
+      <div id="shared-compare" class="notice" hidden><p role="status"></p><button data-accept>Use this comparison</button> <button data-dismiss>Return to saved</button></div>
       <div class="compare-picker"><label for="compare-entry">Add an entry</label><div class="product-picker"><span></span><select id="compare-entry"></select></div><button id="compare-add" class="primary">Add to comparison</button></div>
       <div id="comparison"></div>
     </section>
     <section class="section" id="workbench" aria-labelledby="workbench-title" hidden>
       <div class="section-head"><div><h1 id="workbench-title">Workbench</h1><p>Plan a workflow and check how its parts connect.</p></div></div>
+      <div id="shared-workbench" class="notice" hidden><p role="status"></p><button data-accept>Use this stack</button> <button data-dismiss>Return to saved</button></div>
+      <details class="recommend"><summary>Find a workflow for your setup</summary>
+        <form id="recommend-form">
+          <label>Goal<select id="recommend-goal"></select></label>
+          <label>Budget<select id="recommend-budget"><option value="free">Start free</option><option value="paid">Paid tools are OK</option></select></label>
+          <label>Experience<select id="recommend-experience"><option value="new">New to this</option><option value="experienced">Experienced</option></select></label>
+          <label>Environment<select id="recommend-env"><option value="any">Any</option><option value="editor">Editor</option><option value="terminal">Terminal</option></select></label>
+          <label>Privacy<select id="recommend-privacy"><option value="any">Hosted services are OK</option><option value="local">Keep inference local</option></select></label>
+          <button type="submit">Recommend a workflow</button>
+        </form>
+        <p id="recommend-result" role="status"></p>
+      </details>
       <div class="bench-grid">
         <section class="pane"><h2 class="pane-title">Workflow routes</h2><p>Pick a goal to get an ordered reading path. Routes are editorial suggestions.</p><label for="route">Your goal</label><select id="route"></select><div id="route-body"></div><button id="apply-route" class="primary">Add route to stack</button></section>
-        <section class="pane"><h2 class="pane-title">Stack planner</h2><p>Combine up to eight entries and export the plan as Markdown. Saved in this browser.</p><label for="stack-entry">Add an entry</label><div class="inline"><div class="product-picker"><span></span><select id="stack-entry"></select></div><button id="stack-add">Add</button></div><div id="stack-body"></div><button id="export" class="primary">Download Markdown</button></section>
+        <section class="pane"><h2 class="pane-title">Your stack</h2><p>Combine entries, inspect the evidence, and save or share the plan. Your own stack is saved in this browser.</p><p id="stack-capacity"></p><label for="stack-entry" id="stack-label">Add an entry</label><div class="inline"><div class="product-picker"><span></span><select id="stack-entry"></select></div><button id="stack-add">Add</button></div><div id="stack-body"></div><div class="inline"><button id="share-stack">Share stack</button><button id="export">Markdown</button><button id="export-json">JSON</button></div></section>
       </div>
     </section>
     <section class="section" id="evidence" aria-labelledby="evidence-title" hidden>
-      <div class="section-head"><div><h1 id="evidence-title">Source ledger</h1><p>Audit the primary sources behind the records and map. Reviewed 15 December 2026.</p></div></div>
+      <div class="section-head"><div><h1 id="evidence-title">Source ledger</h1><p>Audit the primary sources behind the records and map. Catalog reviewed 16 December 2026.</p></div></div>
       <div class="controls"><div class="search"><span aria-hidden="true">⌕</span><input type="search" id="evidence-query" aria-label="Search evidence" placeholder="Filter by name, publisher, or link"></div><label class="sort">Show <select id="evidence-type"><option value="entry">Entry sources</option><option value="link">Relationship sources</option></select></label></div>
+      <details class="method"><summary>How Hiprex Labs researches Switchyard</summary><p>We select tools from workflows developers can reproduce. Each included relationship links to a source that supports the stated connection. Documented means a primary source supports the pair. Conditional means the setup depends on stated requirements. Inferred means published interfaces suggest a match. Tested requires an actual run and recorded conditions. Unknown means the catalog lacks pair-specific evidence.</p><p>Review dates record evidence checks. Provider changes can happen between reviews. API rates, subscriptions and tool licenses are listed separately where verified. Brand marks belong to their owners. Refer to the linked terms before redistribution.</p><p>Hiprex Labs maintains Switchyard as a free, independent guide. Listings reflect editorial selection. <a href="https://github.com/Hiprex-Labs/switchyard-ai-atlas">View the published site files ↗</a></p></details>
+      <details class="method"><summary>Changelog</summary><ul><li>December 2026 · Added share previews, workflow compatibility, connected groups, static entries and community reporting.</li><li>15 December 2026 · Shipped relationship pulses, responsive motion and the model marquee.</li></ul><a href="feed.xml">Follow updates via RSS</a></details>
       <p class="brand-credits"><a href="brands/credits.txt">Logo sources and licenses</a></p>
       <div id="ledger"></div>
     </section>
   </main>
-  <footer><div class="shell footer-inner"><a class="brand" href="#map">Switchyard</a><span>Independent reference atlas</span><a href="#evidence">Sources and methodology ↗</a></div></footer>
+  <footer><div class="shell footer-inner"><a class="brand" href="#map">Switchyard</a><a href="https://github.com/Hiprex-Labs">Hiprex Labs ↗</a><a href="#evidence">Sources and methodology</a></div>
+    <div class="shell footer-details">
+      <section><h2>Community</h2><p>Share feedback, flag outdated information, report bugs or suggest features through the public issue tracker.</p>
+      <div class="footer-links"><a href="https://github.com/Hiprex-Labs/switchyard-ai-atlas/issues/new?title=Feedback%3A%20">Share feedback ↗</a><a href="https://github.com/Hiprex-Labs/switchyard-ai-atlas/issues/new?title=Bug%3A%20">Report a bug ↗</a><a href="https://github.com/Hiprex-Labs/switchyard-ai-atlas/issues/new?title=Suggestion%3A%20">Suggest a feature ↗</a><a href="https://github.com/Hiprex-Labs/switchyard-ai-atlas/issues/new?title=Outdated%20information%3A%20">Report outdated information ↗</a></div>
+      <p class="footer-muted">Community reviews, private feedback and voting will be available through Hiprex Labs AI Arena when it launches.</p></section>
+      <section><h2><span aria-hidden="true">♡</span> Support Hiprex Labs</h2><p>Switchyard is free to use. Supporting independent development is optional.</p></section>
+    </div></footer>
+  <dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-body"><h2 id="share-title">Share this selection</h2><p>Anyone with this link can preview these entries.</p><label for="share-url">Share URL</label><input id="share-url" type="url" readonly><div class="inline"><button id="share-copy">Copy link</button><button id="share-close">Close</button></div><p id="share-status" role="status"></p></div></dialog>
   <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-body"><button id="close-detail" aria-label="Close details">×</button><div id="detail-body"></div></div></dialog>
+  <p id="storage-error" class="shell notice" role="status" hidden></p>
   <p id="announcement" class="sr" role="status"></p>
-  <noscript><p class="shell">Enable JavaScript to search and explore the directory.</p></noscript>
+  
 </body></html>

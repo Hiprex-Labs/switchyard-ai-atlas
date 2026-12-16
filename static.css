@@ -1,0 +1,36 @@
+.static-result {grid-template-columns: minmax(0,1fr)}
+.static-result .entry-name {text-decoration:none}
+.static-mast {display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:12px}
+.static-mast .brand {margin-inline-end:auto}
+.static-mast>a:not(.brand) {font-size:.875rem;font-weight:700}
+.static-main {padding-block:clamp(28px,6vw,88px)}
+.static-record {max-width:760px;margin-inline:auto;overflow-wrap:anywhere}
+.static-title {display:flex;align-items:center;gap:16px;margin-block:16px;font-size:clamp(2rem,4.4vw,4.5rem);line-height:1.04;letter-spacing:-.04em}
+.static-title .product-logo {width:clamp(28px,7vw,52px);height:auto;flex:none}
+.static-record .static-lead {max-width:62ch;color:var(--ink);font-size:clamp(1.05rem,2.1vw,1.3rem)}
+.static-record h2 {margin-top:35px;font-size:1.35rem}
+.static-record li {margin-block:10px}
+.static-record dl {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 24px;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:20px;margin-block:28px}
+.static-record dt {font-weight:700}
+.static-record dd {margin:0}
+.static-record .count {white-space:normal}
+@media (max-width:430px) {
+  .static-record dl {display:block}
+  .static-record dd {margin-bottom:12px}
+  .static-record ol,.static-record ul {padding-inline-start:24px}
+}
+@media (max-width:430px) {
+  .static-mast {gap:4px 12px}
+  .static-mast .brand {flex-basis:100%}
+  .static-mast>a:not(.brand) {display:inline-flex;align-items:center;min-height:44px}
+  .static-mast #theme {margin-left:auto}
+}
+@media (prefers-color-scheme:dark) {
+  .static-page:not([data-theme]) {
+    color-scheme:dark;--paper:#171d29;--white:#202938;--ink:#f2f4f3;--muted:#c0ccda;
+    --line:#48566a;--blue:#8ea4ff;--blue-dark:#becaff;--night:#101a35;
+  }
+  .static-page:not([data-theme]) .primary {color:#111b34}
+  .static-page:not([data-theme]) .count {background:#303e60;color:#e3eaff}
+  .static-page:not([data-theme]) .product-logo:is([src$="/openai.svg"],[src$="/mcp.svg"],[src$="/github.svg"],[src$="/agentskills.svg"]){filter:invert(1)}
+}

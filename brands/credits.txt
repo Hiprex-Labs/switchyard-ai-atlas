@@ -8,12 +8,20 @@ Lobe Icons 1.107.0 by LobeHub
 https://www.npmjs.com/package/@lobehub/icons-static-svg/v/1.107.0
 https://github.com/lobehub/lobe-icons
 Claude, Cursor, GitHub Copilot, OpenAI, Gemini,
-Qwen, DeepSeek, Meta, Ollama, MCP, GitHub, Anthropic, Hugging Face.
+Qwen, DeepSeek, Meta, Ollama, MCP, GitHub, Anthropic, Hugging Face,
+Cline, Windsurf, LM Studio, vLLM, OpenRouter, Mistral AI and Grok.
 Color versions used where available. MIT.
 
 Devicon contributors
 https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons
 Playwright and VS Code original variants. MIT.
+Zed original variant from revision 72e892ac376840ed8d585c4e844fff7464ff0eb2.
+
+Continue by Continue Dev, Inc.
+https://github.com/continuedev/continue/blob/606fba91a3c5f33d148679072bd4cde4d398a49d/docs-site/public/images/continue-logo-light.png
+Unchanged repository asset. Apache 2.0, with trademark rights reserved.
+
+The neutral protocol glyph is a Switchyard interface asset.
 
 Context7 plugin icon by Upstash
 https://github.com/upstash/context7/blob/984d5013fe4aa06ba294718336ce03455527aa09/plugins/cursor/context7/assets/logo.svg

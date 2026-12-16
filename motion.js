@@ -54,6 +54,23 @@ export function mountStrip() {
   const track = list.parentElement;
   const viewport = track.parentElement;
   const dialog = document.querySelector('#detail');
+  const control = document.querySelector('#motion-control');
+  let paused = false;
+  try { paused = localStorage.getItem('switchyard-07d-motion') === 'paused'; } catch {}
+  function updateControl() {
+    control.hidden = reduced.matches;
+    control.setAttribute('aria-pressed',String(paused));
+    control.setAttribute('aria-label',paused ? 'Play model motion' : 'Pause model motion');
+    control.title = control.getAttribute('aria-label');
+    control.textContent = paused ? '▶' : 'Ⅱ';
+  }
+  control.addEventListener('click', () => {
+    paused = !paused;
+    try { localStorage.setItem('switchyard-07d-motion',paused ? 'paused' : 'playing'); } catch {}
+    updateControl();
+    sync();
+  });
+  updateControl();
   let visible = false, hovering = false, cycle, width = 0;
   const keyboardFocus = () => list.querySelector('.product-link:focus-visible');
   if (!track.animate) return;
@@ -61,7 +78,7 @@ export function mountStrip() {
 
   function sync() {
     if (!cycle) return;
-    if (hovering || keyboardFocus() || !visible || document.hidden || dialog.open) {
+    if (paused || hovering || keyboardFocus() || !visible || document.hidden || dialog.open) {
       cycle.pause();
     } else cycle.play();
   }
@@ -126,7 +143,7 @@ export function mountStrip() {
   const resize = new ResizeObserver(measure);
   resize.observe(list);
   resize.observe(viewport);
-  reduced.addEventListener('change',measure);
+  reduced.addEventListener('change',() => { updateControl(); measure(); });
   sync();
   measure();
 }

@@ -1,0 +1,3 @@
+#quick-search,#motion-control,#marquee-pause,#theme,#theme-toggle,#graph-toggle,#graph-detail,.model-window,.signal,.controls,.directory-hint,#filters,.directory-grid>.guide,.mast nav a[href="#compare"],.mast nav a[href="#workbench"],.mast nav a[href="#map"],a[href="#workbench"],a[href="#compare"],a[href="#evidence"],a[href="#models"] {display:none!important}
+.hero {display:block}
+.directory-grid {display:block}
