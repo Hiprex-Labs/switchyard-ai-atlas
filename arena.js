@@ -63,7 +63,8 @@ function mountArena(root){
   function feedback(){
     const review=mode==='review';
     const security=mode==='security';
-    const rating=review?'<fieldset><legend>Overall rating</legend><div class="arena-star-rating"><div class="arena-star-art" aria-hidden="true"><div>★★★★★</div><div class="arena-star-fill">★★★★★</div></div><input id="arena-rating" name="rating" type="range" min="0" max="5" step="0.5" value="0" aria-label="Overall rating" aria-describedby="arena-rating-hint"></div><output id="arena-rating-hint" for="arena-rating">Choose a rating from half a star to five.</output></fieldset><details><summary>Optional category ratings</summary><div class="arena-fields">'+Object.entries(labels).map(([key,title])=>'<label>'+title+'<select name="category-'+key+'"><option value="">Skip</option>'+[1,2,3,4,5].map(n=>'<option>'+n+'</option>').join('')+'</select></label>').join('')+'</div></details>':'';
+    const stars='<span>★</span>'.repeat(5);
+    const rating=review?'<fieldset><legend>Overall rating</legend><div class="arena-star-rating"><div class="arena-star-art" aria-hidden="true"><div class="arena-star-row">'+stars+'</div><div class="arena-star-row arena-star-fill">'+stars+'</div></div><input id="arena-rating" name="rating" type="range" min="0" max="5" step="0.5" value="0" aria-label="Overall rating" aria-describedby="arena-rating-hint"></div><output id="arena-rating-hint" for="arena-rating">Choose a rating from half a star to five.</output></fieldset><details><summary>Optional category ratings</summary><div class="arena-fields">'+Object.entries(labels).map(([key,title])=>'<label>'+title+'<select name="category-'+key+'"><option value="">Skip</option>'+[1,2,3,4,5].map(n=>'<option>'+n+'</option>').join('')+'</select></label>').join('')+'</div></details>':'';
     panel.innerHTML='<form>'+rating+'<label>'+ (review?'Your comments (optional)':'Describe the issue or idea') +'<textarea name="text" maxlength="6000" '+(review?'':'required')+' rows="5"></textarea></label>'
       +'<label>Visibility <select name="visibility" '+(security?'disabled':'')+'><option value="private">Private to Hiprex Labs</option>'+(security?'':'<option value="public">Public after moderation, with reviewer name</option><option value="anonymous">Public after moderation, no reviewer name</option>')+'</select></label>'
       +'<p class="arena-note">Only approved public submissions can appear in reviews. Contact stays private. Avoid sharing sensitive details unless needed.</p>'
@@ -79,10 +80,12 @@ function mountArena(root){
         input.setAttribute('aria-valuetext',value ? value+' out of 5 stars' : 'No rating selected');
         input.setCustomValidity(value ? '' : 'Choose at least half a star.');
       };
-      const slide=event=>{
+      let pointerStart;
+      let dragging=false;
+      const setRating=(event,whole)=>{
         const rect=input.getBoundingClientRect();
         const fraction=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
-        input.value=String(Math.round(fraction*10)/2);
+        input.value=String(whole?Math.min(5,Math.floor(fraction*5)+1):Math.max(.5,Math.round(fraction*10)/2));
         update();
       };
       input.addEventListener('input',update);
@@ -91,10 +94,16 @@ function mountArena(root){
         event.preventDefault();
         input.focus();
         input.setPointerCapture(event.pointerId);
-        slide(event);
+        pointerStart=event.clientX;
+        dragging=false;
       });
       input.addEventListener('pointermove',event=>{
-        if(input.hasPointerCapture(event.pointerId))slide(event);
+        if(!input.hasPointerCapture(event.pointerId)) return;
+        dragging ||= Math.abs(event.clientX-pointerStart)>=5;
+        if(dragging)setRating(event,false);
+      });
+      input.addEventListener('pointerup',event=>{
+        if(input.hasPointerCapture(event.pointerId))setRating(event,!dragging);
       });
       update();
     }
