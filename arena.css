@@ -80,3 +80,5 @@
 @media(prefers-reduced-motion:no-preference){.arena-star-fill {transition:clip-path 130ms ease-out}}
 .arena-star-rating input {touch-action:none}
 .arena-star-row span {transform:scaleX(1.08)}
+.arena-star-rating {margin-inline:auto}
+#arena-rating-hint {display:block;text-align:center}
