@@ -16,7 +16,10 @@ export function createArenaClient(base,project,version) {
     profile:key=>request('profiles/me',{key}),
     mine:key=>request('feedback/mine',{key}),
     reviews:params=>request('reviews?'+new URLSearchParams({project,...params})),
-    votes:()=>request('votes'),
+    votes:release=>request('votes'+(release?'?'+new URLSearchParams({release}):'')),
+    myVotes:(voterKey,key)=>request('votes/mine',{data:{voterKey},key}),
+    manageVote:(action,data,key)=>request('votes/'+action,{data,key}),
+    claimVotes:(data,key)=>request('votes/claim',{data,key}),
     vote:(data,key)=>request('votes',{data,key})
   };
 }
@@ -60,13 +63,41 @@ function mountArena(root){
   function feedback(){
     const review=mode==='review';
     const security=mode==='security';
-    const rating=review?'<fieldset><legend>Overall rating</legend><div class="arena-stars">'+[1,2,3,4,5].map(n=>'<label><input required name="rating" type="radio" value="'+n+'"><span aria-hidden="true">★</span><span class="sr">'+n+' stars</span></label>').join('')+'</div></fieldset><details><summary>Optional category ratings</summary><div class="arena-fields">'+Object.entries(labels).map(([key,title])=>'<label>'+title+'<select name="category-'+key+'"><option value="">Skip</option>'+[1,2,3,4,5].map(n=>'<option>'+n+'</option>').join('')+'</select></label>').join('')+'</div></details>':'';
+    const rating=review?'<fieldset><legend>Overall rating</legend><div class="arena-star-rating"><div class="arena-star-art" aria-hidden="true"><div>★★★★★</div><div class="arena-star-fill">★★★★★</div></div><input id="arena-rating" name="rating" type="range" min="0" max="5" step="0.5" value="0" aria-label="Overall rating" aria-describedby="arena-rating-hint"></div><output id="arena-rating-hint" for="arena-rating">Choose a rating from half a star to five.</output></fieldset><details><summary>Optional category ratings</summary><div class="arena-fields">'+Object.entries(labels).map(([key,title])=>'<label>'+title+'<select name="category-'+key+'"><option value="">Skip</option>'+[1,2,3,4,5].map(n=>'<option>'+n+'</option>').join('')+'</select></label>').join('')+'</div></details>':'';
     panel.innerHTML='<form>'+rating+'<label>'+ (review?'Your comments (optional)':'Describe the issue or idea') +'<textarea name="text" maxlength="6000" '+(review?'':'required')+' rows="5"></textarea></label>'
       +'<label>Visibility <select name="visibility" '+(security?'disabled':'')+'><option value="private">Private to Hiprex Labs</option>'+(security?'':'<option value="public">Public after moderation, with reviewer name</option><option value="anonymous">Public after moderation, no reviewer name</option>')+'</select></label>'
       +'<p class="arena-note">Only approved public submissions can appear in reviews. Contact stays private. Avoid sharing sensitive details unless needed.</p>'
       +'<label>Contact for follow-up (optional)<input name="contact" maxlength="200" autocomplete="off"></label>'
       +'<div hidden><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>'
       +'<button class="primary" type="submit">Send to Hiprex Labs</button></form>';
+    if(review){
+      const input=$('arena-rating');
+      const update=()=>{
+        const value=Number(input.value);
+        panel.querySelector('.arena-star-fill').style.clipPath='inset(0 '+(100-value*20)+'% 0 0)';
+        $('arena-rating-hint').textContent=value ? value+' out of 5 stars' : 'Choose a rating from half a star to five.';
+        input.setAttribute('aria-valuetext',value ? value+' out of 5 stars' : 'No rating selected');
+        input.setCustomValidity(value ? '' : 'Choose at least half a star.');
+      };
+      const slide=event=>{
+        const rect=input.getBoundingClientRect();
+        const fraction=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+        input.value=String(Math.round(fraction*10)/2);
+        update();
+      };
+      input.addEventListener('input',update);
+      input.addEventListener('pointerdown',event=>{
+        if(event.button!==0) return;
+        event.preventDefault();
+        input.focus();
+        input.setPointerCapture(event.pointerId);
+        slide(event);
+      });
+      input.addEventListener('pointermove',event=>{
+        if(input.hasPointerCapture(event.pointerId))slide(event);
+      });
+      update();
+    }
     bind(data=>api.submit({type:mode,text:data.get('text'),contact:data.get('contact'),visibility:security?'private':data.get('visibility'),
       page:location.pathname.replace(/\/$/,'')+'/'+(/^#(map|directory|compare|workbench|evidence)(?:[?]|$)/.exec(location.hash)?.[1] || ''),rating:data.get('rating')?Number(data.get('rating')):null,categories:Object.fromEntries(Object.keys(labels).filter(x=>data.get('category-'+x)).map(x=>[x,Number(data.get('category-'+x))])),company:data.get('company')},key),
       result=>{panel.replaceChildren(el('p',result.visibility==='private'?'Your submission was received privately.':'Your submission was received and is awaiting moderation.'),el('p','Reference '+result.id));message('Submission received.');});
@@ -77,7 +108,7 @@ function mountArena(root){
     div.append(el('span',label),progress);return div;
   }
   async function showReviews(){
-    panel.innerHTML='<form class="arena-fields"><label>Rating<select name="rating"><option value="">Any</option>'+[5,4,3,2,1].map(n=>'<option>'+n+'</option>').join('')+'</select></label><label>Type<select name="type"><option value="">All</option>'+options({review:'Review',bug:'Bug',feature:'Feature',correction:'Correction'})+'</select></label><label>Release<input name="version" placeholder="All releases"></label><label>Order<select name="sort">'+options({recent:'Most recent',highest:'Highest rating',lowest:'Lowest rating'})+'</select></label><button type="submit">Apply filters</button></form><section id="arena-reviews" aria-label="Review results"></section>';
+    panel.innerHTML='<form class="arena-fields"><label>Rating<select name="rating"><option value="">Any</option>'+Array.from({length:10},(_,i)=>(10-i)/2).map(n=>'<option>'+n+'</option>').join('')+'</select></label><label>Type<select name="type"><option value="">All</option>'+options({review:'Review',bug:'Bug',feature:'Feature',correction:'Correction'})+'</select></label><label>Release<input name="version" placeholder="All releases"></label><label>Order<select name="sort">'+options({recent:'Most recent',highest:'Highest rating',lowest:'Lowest rating'})+'</select></label><button type="submit">Apply filters</button></form><section id="arena-reviews" aria-label="Review results"></section>';
     function render(data){
       message('');
       const out=$('arena-reviews');
@@ -98,31 +129,141 @@ function mountArena(root){
     const data=await api.reviews({});
     if(turn===current)render(data);
   }
-  async function showVotes(){
-    message('Loading votes…');
+  let voteView=0;
+  async function showVotes({requested,activeAxis,notice=''}={}){
     const turn=current;
-    const data=await api.votes();
-    if(turn!==current)return;
-    message('');
-    panel.innerHTML='<p id="arena-versions"></p><form><div class="arena-fields"><label>Category<select name="axis">'+options(axisLabels)+'</select></label><label>Preferred project<select name="choice">'+options(projectNames)+'</select></label></div><label>Why? (optional, private)<textarea name="explanation" rows="2" maxlength="1000"></textarea></label><button class="primary" type="submit">Cast vote</button></form><p class="arena-note">Results count ballots from reviewer profiles and browsers. A browser vote does not identify a unique person.</p><div id="arena-vote-chart"></div>';
-    $('arena-versions').textContent=Object.entries(data.releases).map(([p,v])=>projectNames[p]+' · '+v).join(' vs ');
-    const form=panel.querySelector('form');
-    const axis=form.elements.axis;
-    const chart=$('arena-vote-chart');
-    const render=()=>{
-      const rows=data.counts.filter(r=>r.axis===axis.value);
+    const view=++voteView;
+    message('Loading votes…');
+    const [active,own]=await Promise.all([api.votes(requested),api.myVotes(voter,key)]);
+    if(turn!==current || view!==voteView)return;
+    const axisKey=activeAxis || own.ballots.find(row=>row.release===active.release)?.axis || 'overall';
+    message(notice);
+    panel.replaceChildren();
+    const label=(title,control)=>{const wrapper=el('label',title);wrapper.append(control);return wrapper;};
+    const select=(choices,selected)=>{
+      const field=el('select');
+      for(const [value,title] of Object.entries(choices)) field.append(Object.assign(el('option',title),{value,selected:value===selected}));
+      return field;
+    };
+    const meta=el('p',projectNames.switchyard+' · '+active.releases.switchyard+' vs '+projectNames.patchbay+' · '+active.releases.patchbay);
+    meta.className='arena-note';
+    panel.append(meta);
+    const filters=el('div');filters.className='arena-fields arena-vote-filters';
+    const releases=[...new Set([active.currentRelease,active.release,...own.ballots.map(row=>row.release),...own.browserBallots.map(row=>row.release)])];
+    const releaseField=select(Object.fromEntries(releases.map(release=>[release,release.replace('~',' vs ')+(release===active.currentRelease?' (current)':'')])),active.release);
+    const axisField=select(axisLabels,axisKey);
+    filters.append(label('Release pair',releaseField),label('Category',axisField));
+    panel.append(filters);
+    const editor=el('section');editor.className='arena-ballot';
+    editor.setAttribute('aria-label','Your ballot');
+    const chart=el('section');chart.id='arena-vote-chart';chart.setAttribute('aria-label','Community vote results');
+    const note=el('p','Counts reflect browser and reviewer ballots. Anonymous browser keys do not establish unique people.');
+    note.className='arena-note';
+    if(own.linked && !key) panel.append(el('p','This browser is linked to a reviewer profile. Restore that profile to view or manage its votes.'));
+    panel.append(editor,chart,note);
+    const refresh=async(msg,release=releaseField.value,axis=axisField.value)=>{
+      try{await showVotes({requested:release,activeAxis:axis,notice:msg});}
+      catch(error){if(turn===current)message(error.message);}
+    };
+    releaseField.onchange=()=>refresh('',releaseField.value,axisField.value);
+    axisField.onchange=()=>render();
+    const button=(title,fn,primary=false)=>{
+      const control=el('button',title);control.type='button';
+      if(primary)control.className='primary';
+      control.onclick=fn;
+      return control;
+    };
+    const submit=(form,title,execute,done)=>{
+      const control=el('button',title);control.type='submit';control.className='primary';
+      form.append(control);
+      form.onsubmit=event=>{event.preventDefault();act(form,execute,done);};
+    };
+    function formFor(action,ballot){
+      editor.replaceChildren(el('h3',action==='reason'?'Edit private reason':action==='change'?'Change vote':'Cast a vote'));
+      const form=el('form');
+      const data={release:active.release,axis:axisField.value,voterKey:voter,revision:ballot?.revision};
+      let choiceField,reason;
+      if(action!=='reason'){
+        choiceField=select(projectNames,ballot?.choice ?? 'switchyard');
+        form.append(label('Preferred project',choiceField));
+      }
+      if(action!=='change'){
+        reason=el('textarea');reason.rows=3;reason.maxLength=1000;reason.value=ballot?.explanation||'';
+        form.append(label('Reason (optional, private)',reason));
+        if(action==='reason')form.append(el('p','Clear the field and save to remove the reason.'));
+      }
+      editor.append(form);
+      const labelText=action==='reason'?'Save reason':action==='change'?'Save vote':'Cast vote';
+      submit(form,labelText,()=>{
+        if(action==='cast')return api.vote({...data,choice:choiceField.value,explanation:reason.value},key);
+        return api.manageVote(action,{...data,...choiceField&&{choice:choiceField.value},...reason&&{explanation:reason.value}},key);
+      },()=>refresh(action==='cast'?'Vote recorded.':action==='change'?'Vote changed.':'Reason updated.'));
+      if(action!=='cast'){
+        form.append(button('Cancel',render));
+        (choiceField||reason).focus();
+      }
+    }
+    function confirmRemove(ballot){
+      editor.replaceChildren(el('h3','Remove your vote?'),el('p','This permanently removes the ballot and its private reason from this release pair.'));
+      const form=el('form');editor.append(form);
+      submit(form,'Confirm removal',()=>api.manageVote('withdraw',{release:ballot.release,axis:ballot.axis,revision:ballot.revision,voterKey:voter,confirm:true},key),()=>refresh('Vote removed.'));
+      const cancel=button('Cancel',render);form.prepend(cancel);cancel.focus();
+    }
+    function claimForm(){
+      editor.replaceChildren(el('h3','Move browser votes to your profile'),el('p','Choose which ballot to keep wherever this browser and your profile both voted. This applies to every listed release pair. The browser will then require your profile to vote.'));
+      const form=el('form');
+      const decisions={};
+      const selectors=[];
+      for(const browserBallot of own.browserBallots){
+        const profileBallot=own.ballots.find(row=>row.release===browserBallot.release && row.axis===browserBallot.axis);
+        if(!profileBallot){
+          const line=el('p',browserBallot.release.replace('~',' vs ')+' · '+axisLabels[browserBallot.axis]+' · Move '+projectNames[browserBallot.choice]+' vote');
+          form.append(line);
+          continue;
+        }
+        const field=select({'':'Choose a ballot to keep',browser:'Browser · '+projectNames[browserBallot.choice],profile:'Profile · '+projectNames[profileBallot.choice]},'');
+        field.required=true;
+        const item=el('fieldset');item.append(el('legend',browserBallot.release.replace('~',' vs ')+' · '+axisLabels[browserBallot.axis]));
+        for(const [source,ballot] of [['Browser',browserBallot],['Profile',profileBallot]]) item.append(el('p',source+' reason: '+(ballot.explanation||'None')));
+        item.append(label('Keep ballot',field));form.append(item);
+        selectors.push([browserBallot,profileBallot,field]);
+      }
+      editor.append(form);
+      submit(form,'Link browser and apply choices',()=>{
+        for(const [b,p,field] of selectors) decisions[b.release+':'+b.axis]={keep:field.value,browserRevision:b.revision,profileRevision:p.revision};
+        return api.claimVotes({voterKey:voter,decisions},key);
+      },()=>refresh('Browser votes linked to your reviewer profile.'));
+      form.append(button('Cancel',render));
+      form.querySelector('select,button')?.focus();
+    }
+    function render(){
+      const axis=axisField.value;
+      const ballot=own.ballots.find(row=>row.release===active.release && row.axis===axis);
+      const rows=active.counts.filter(row=>row.axis===axis);
       const total=rows.reduce((n,r)=>n+r.count,0);
-      chart.replaceChildren(el('h3',axisLabels[axis.value]+' · '+total+' votes'));
+      chart.replaceChildren(el('h3',axisLabels[axis]+' · '+total+(total===1?' vote':' votes')));
       if(!total)chart.append(el('p','No votes yet in this category.'));
       for(const [id,title] of Object.entries(projectNames)){
         const row=rows.find(v=>v.choice===id);
         const count=row?.count||0;
         chart.append(meter(title+' · '+count+(count===1?' vote (':' votes (')+(total?Math.round(count/total*100):0)+'%) · '+(row?.profile_count||0)+' profile votes',count,total));
       }
-    };
-    axis.onchange=render;render();
-    bind(fields=>api.vote({...Object.fromEntries(fields),voterKey:voter,release:data.release},key),async()=>{await showVotes();if(turn===current)message('Vote recorded.');});
+      editor.replaceChildren(el('h3','Your vote'));
+      if(ballot)editor.append(el('p',projectNames[ballot.choice]+' is your current selection.'),el('p',ballot.explanation?'Private reason: '+ballot.explanation:'No private reason added.'));
+      else editor.append(el('p','You haven’t voted in this category and release pair.'));
+      if(own.canClaim && own.browserBallots.length){
+        editor.append(el('p','This browser has '+own.browserBallots.length+' existing ballot'+(own.browserBallots.length===1?'':'s')+'. Link them before voting as your profile.'),button('Review browser votes',claimForm,true));
+      }else if(ballot){
+        const actions=el('div');actions.className='arena-vote-actions';
+        actions.append(button('Change vote',()=>formFor('change',ballot),true),button(ballot.explanation?'Edit reason':'Add reason',()=>formFor('reason',ballot)),button('Remove vote',()=>confirmRemove(ballot)));
+        editor.append(actions);
+      }else if(active.release===active.currentRelease && !(own.linked && !key)) {
+        editor.append(button('Cast vote',()=>formFor('cast'),true));
+      }else if(active.release!==active.currentRelease) editor.append(el('p','New ballots are closed for this historical release pair.'));
+    }
+    render();
   }
+
   async function showProfile(){
     panel.innerHTML='<p>Profiles are optional. A recovery key proves ownership of your username. Keep it private.</p><form><label>Claim a username<input name="username" minlength="3" maxlength="24" required></label><button type="submit">Create reviewer profile</button></form><form id="arena-restore"><label>Restore with recovery key<input name="recovery" type="password" maxlength="64" required></label><button type="submit">Restore profile</button></form><div id="arena-profile-info"></div>';
     const info=$('arena-profile-info');
