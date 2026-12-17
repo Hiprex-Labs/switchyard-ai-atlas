@@ -206,6 +206,7 @@ function mountArena(root){
       if(action!=='change'){
         reason=el('textarea');reason.rows=3;reason.maxLength=1000;reason.value=ballot?.explanation||'';
         form.append(label('Reason (optional, private)',reason));
+      if(action==='cast'&&active.voterNotice)form.append(el('p','When you vote we record your approximate country and region, browser and operating system type, a masked IP address and a keyed code derived from it, to count voters and spot possible duplicates. The address-based details are deleted within 30 days, and all of it when you remove the vote. We do not store your full IP address.'));
         if(action==='reason')form.append(el('p','Clear the field and save to remove the reason.'));
       }
       editor.append(form);
