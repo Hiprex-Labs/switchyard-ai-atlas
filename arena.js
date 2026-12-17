@@ -60,6 +60,13 @@ function mountArena(root){
     const form=panel.querySelector('form');
     form.addEventListener('submit',event=>{event.preventDefault();act(form,execute,done);});
   }
+  // A retry of unchanged content reuses its id, so a submission whose answer was lost is stored once. Memory only.
+  let sent;
+  const withRetryId=(body,key)=>{
+    const sig=JSON.stringify([body,!!key]);
+    if(sent?.sig!==sig) sent={sig,id:crypto.randomUUID()};
+    return {...body,clientId:sent.id};
+  };
   function feedback(){
     const review=mode==='review';
     const security=mode==='security';
@@ -107,8 +114,8 @@ function mountArena(root){
       });
       update();
     }
-    bind(data=>api.submit({type:mode,text:data.get('text'),contact:data.get('contact'),visibility:security?'private':data.get('visibility'),
-      page:location.pathname.replace(/\/$/,'')+'/'+(/^#(map|directory|compare|workbench|evidence)(?:[?]|$)/.exec(location.hash)?.[1] || ''),rating:data.get('rating')?Number(data.get('rating')):null,categories:Object.fromEntries(Object.keys(labels).filter(x=>data.get('category-'+x)).map(x=>[x,Number(data.get('category-'+x))])),company:data.get('company')},key),
+    bind(data=>api.submit(withRetryId({type:mode,text:data.get('text'),contact:data.get('contact'),visibility:security?'private':data.get('visibility'),
+      page:location.pathname.replace(/\/$/,'')+'/'+(/^#(map|directory|compare|workbench|evidence)(?:[?]|$)/.exec(location.hash)?.[1] || ''),rating:data.get('rating')?Number(data.get('rating')):null,categories:Object.fromEntries(Object.keys(labels).filter(x=>data.get('category-'+x)).map(x=>[x,Number(data.get('category-'+x))])),company:data.get('company')},key),key),
       result=>{panel.replaceChildren(el('p',result.visibility==='private'?'Your submission was received privately.':'Your submission was received and is awaiting moderation.'),el('p','Reference '+result.id));message('Submission received.');});
   }
   function meter(label,value,max){
